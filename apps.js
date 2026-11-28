@@ -5,9 +5,19 @@ window.CAPPA_APPS = [
     "platform": "windows",
     "os": "Windows · x64",
     "version": "1.3.00",
-    "file": "CAPPA-IQ-v1.3.00-Last4h-x64-Setup.exe?build=65dda63d",
+    "file": "CAPPA-IQ-v1.3.00-Last4h-Avg15h-x64-Setup.exe?build=3865c87c",
     "icon": "eagle-windows-v110.png",
     "search": "CAPPA IQ Flash Eagle Windows x64"
+  },
+  {
+    "id": "cloudMining",
+    "name": "CAPPA IQ Cloud Mining Test",
+    "platform": "windows",
+    "os": "Windows · x64",
+    "version": "1.3.00",
+    "file": "CAPPA-IQ-Cloud-Mining-Test-v1.3.00-Last4h-Avg15h-x64-Setup.exe?build=cd9f125a",
+    "icon": "eagle-windows-v110.png",
+    "search": "CAPPA IQ Cloud Mining Test Windows x64 AVG"
   },
   {
     "id": "androidFlash",
