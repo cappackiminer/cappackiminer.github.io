@@ -1,6 +1,7 @@
 window.CAPPA_TEXT = {
   "tr": {
-    "cloudCopy": "Cüzdanını bilgisayarda QR koduyla veya telefonda AN Wallet bağlantısıyla bağla. Tek siparişte en fazla 10 cüzdanı tek faturayla ekleyebilirsin.",
+    "cloudCopy": "Cüzdanını bilgisayarda QR koduyla veya telefonda AN Wallet bağlantısıyla bağla. Tek siparişte en fazla 5 cüzdanı tek faturayla ekleyebilirsin.",
+    "cloudGuide": "Resimli bağlantı rehberi",
     "cloudTerms": "Cüzdan izinleri doğrulanınca fatura NACKL veya SHELL olarak hazırlanır. MB 30’un altındaki cüzdanlara MB 30 tarifesi uygulanır.",
     "cloudOpen": "Madencilik siparişi oluştur",
     "cloudTracking": "Cüzdan ve sipariş takibi",
@@ -88,7 +89,8 @@ window.CAPPA_TEXT = {
     "androidFlash": "Varsayılan 0 sn TAP aralığı. Menüden 0 veya 1 sn seçilebilir."
   },
   "en": {
-    "cloudCopy": "Connect your wallet by scanning a QR code on desktop or opening the AN Wallet link on your phone. You can include up to 10 wallets on one order and invoice.",
+    "cloudCopy": "Connect your wallet by scanning a QR code on desktop or opening the AN Wallet link on your phone. You can include up to 5 wallets on one order and invoice.",
+    "cloudGuide": "Illustrated connection guide",
     "cloudTerms": "Your NACKL or SHELL invoice appears once wallet permissions are verified. Wallets below MB 30 use the MB 30 rate.",
     "cloudOpen": "Start a mining order",
     "cloudTracking": "Track a wallet or order",
@@ -176,7 +178,8 @@ window.CAPPA_TEXT = {
     "androidFlash": "Choose a TAP interval of 0 or 1 second. The default is 0."
   },
   "ru": {
-    "cloudCopy": "Подключите кошелёк с помощью QR-кода на компьютере или откройте ссылку AN Wallet на телефоне. В одном заказе и счёте может быть до 10 кошельков.",
+    "cloudCopy": "Подключите кошелёк с помощью QR-кода на компьютере или откройте ссылку AN Wallet на телефоне. В одном заказе и счёте может быть до 5 кошельков.",
+    "cloudGuide": "Иллюстрированное руководство",
     "cloudTerms": "После проверки разрешений кошельков появится счёт в NACKL или SHELL. Для кошельков ниже MB 30 действует тариф MB 30.",
     "cloudOpen": "Оформить заказ на майнинг",
     "cloudTracking": "Отслеживание кошелька и заказа",
@@ -264,7 +267,8 @@ window.CAPPA_TEXT = {
     "androidFlash": "Можно выбрать интервал TAP 0 или 1 с. Значение по умолчанию — 0 с."
   },
   "ar": {
-    "cloudCopy": "اربط محفظتك بمسح رمز QR على الكمبيوتر أو بفتح رابط AN Wallet على الهاتف. يمكنك إضافة ما يصل إلى 10 محافظ في طلب واحد وفاتورة واحدة.",
+    "cloudCopy": "اربط محفظتك بمسح رمز QR على الكمبيوتر أو بفتح رابط AN Wallet على الهاتف. يمكنك إضافة ما يصل إلى 5 محافظ في طلب واحد وفاتورة واحدة.",
+    "cloudGuide": "دليل الاتصال المصوّر",
     "cloudTerms": "تظهر فاتورتك بعملة NACKL أو SHELL بعد التحقق من أذونات المحافظ. يُطبَّق سعر MB 30 على المحافظ ذات المستوى الأدنى.",
     "cloudOpen": "أنشئ طلب تعدين",
     "cloudTracking": "تابع محفظة أو طلبًا",
@@ -352,7 +356,8 @@ window.CAPPA_TEXT = {
     "androidFlash": "يمكن اختيار فاصل TAP قدره صفر أو ثانية واحدة. القيمة الافتراضية صفر."
   },
   "zh": {
-    "cloudCopy": "在电脑上扫描二维码，或在手机上打开 AN Wallet 链接来连接钱包。每笔订单最多可包含 10 个钱包，并合用一张账单。",
+    "cloudCopy": "在电脑上扫描二维码，或在手机上打开 AN Wallet 链接来连接钱包。每笔订单最多可包含 5 个钱包，并合用一张账单。",
+    "cloudGuide": "图解连接指南",
     "cloudTerms": "钱包授权通过验证后，将生成 NACKL 或 SHELL 账单。低于 MB 30 的钱包按 MB 30 费率计费。",
     "cloudOpen": "创建挖矿订单",
     "cloudTracking": "查看钱包与订单",
@@ -440,7 +445,8 @@ window.CAPPA_TEXT = {
     "androidFlash": "TAP 间隔可选 0 秒或 1 秒，默认为 0 秒。"
   },
   "id": {
-    "cloudCopy": "Hubungkan dompet dengan memindai kode QR di komputer atau membuka tautan AN Wallet di ponsel. Satu pesanan dan satu tagihan dapat mencakup hingga 10 dompet.",
+    "cloudCopy": "Hubungkan dompet dengan memindai kode QR di komputer atau membuka tautan AN Wallet di ponsel. Satu pesanan dan satu tagihan dapat mencakup hingga 5 dompet.",
+    "cloudGuide": "Panduan koneksi bergambar",
     "cloudTerms": "Tagihan NACKL atau SHELL muncul setelah izin dompet diverifikasi. Dompet di bawah MB 30 menggunakan tarif MB 30.",
     "cloudOpen": "Buat pesanan mining",
     "cloudTracking": "Lacak dompet atau pesanan",

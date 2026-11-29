@@ -36,6 +36,7 @@
     section.hidden=!origin;
     document.querySelector('[data-cloud-nav]').hidden=!origin;
     if(!origin)return;
+    section.querySelectorAll('[data-cloud-guide]').forEach(link=>link.href=`./help/cloud/#${lang}`);
     section.querySelectorAll('[data-cloud-checkout]').forEach(link=>{
       const url=new URL('/',origin);
       url.searchParams.set('lang',lang);
