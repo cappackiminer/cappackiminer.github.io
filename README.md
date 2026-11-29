@@ -4,7 +4,7 @@ Static multilingual download catalogue for CAPPA applications. The site links to
 
 Languages: Turkish, English, Russian, Arabic, Simplified Chinese, and Indonesian.
 
-Current Windows release: CAPPA IQ v1.3.01.
+Current Windows release: CAPPA IQ v1.3.02. IQ tolerance follows an automatic hourly schedule. IQ is off for the final four hours of each daily epoch.
 
 Current CAPPA Boost release: v1.0.27 for Windows x64.
 
