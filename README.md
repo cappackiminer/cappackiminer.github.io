@@ -6,7 +6,7 @@ Languages: Turkish, English, Russian, Arabic, Simplified Chinese, and Indonesian
 
 Current Windows release: CAPPA IQ v1.3.03. IQ tolerance follows an automatic hourly schedule. The reference refreshes at each hourly boundary from the start of the daily epoch, using the last 262 completed mini-epochs, including the latest three. IQ is off for the final four hours of each daily epoch.
 
-Current CAPPA Boost release: v1.0.28 for Windows x64.
+Current CAPPA Boost release: v1.0.30 for Windows x64.
 
 CAPPA Mining Monitor v1.0.1 is a standalone Windows x64 app for current and archived epoch statistics. Its interface supports Turkish, English, Russian, and Indonesian. Setup installs WebView2 if needed.
 

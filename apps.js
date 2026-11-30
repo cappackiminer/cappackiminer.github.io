@@ -24,8 +24,8 @@ window.CAPPA_APPS = [
     "name": "CAPPA Boost",
     "platform": "windows",
     "os": "Windows · x64",
-    "version": "1.0.28",
-    "file": "CAPPA-Boost-v1.0.28-x64-Setup.exe",
+    "version": "1.0.30",
+    "file": "CAPPA-Boost-v1.0.30-x64-Setup.exe",
     "icon": "cappa-boost.png",
     "search": "CAPPA Boost Windows x64 Acki Nacki Farm MamaBoard"
   },
