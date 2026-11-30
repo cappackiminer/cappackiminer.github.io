@@ -5,7 +5,7 @@ window.CAPPA_APPS = [
     "platform": "windows",
     "os": "Windows · x64",
     "version": "1.3.03",
-    "file": "CAPPA-IQ-v1.3.03-HeaderSpacing-x64-Setup.exe?build=14c659f5",
+    "file": "CAPPA-IQ-v1.3.03-LicenseCleanup-x64-Setup.exe?build=5552961f",
     "icon": "eagle-windows-v110.png",
     "search": "CAPPA IQ Flash Eagle Windows x64"
   },
