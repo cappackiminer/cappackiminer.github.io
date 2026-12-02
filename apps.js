@@ -44,8 +44,8 @@ window.CAPPA_APPS = [
     "name": "Last Epoch",
     "platform": "windows",
     "os": "Windows · x64",
-    "version": "1.0.30",
-    "file": "CappAckiMiner-Last-Epoch-v1.0.30-x64-Setup.exe",
+    "version": "1.0.31",
+    "file": "CappAckiMiner-Last-Epoch-v1.0.31-x64-Setup.exe",
     "icon": "last-epoch.png",
     "search": "reward tracker wallet"
   },
