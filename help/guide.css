@@ -1,0 +1,76 @@
+:root{color-scheme:dark;--base:#0b1921;--surface:#122832;--line:#2d4c57;--text:#edf6f9;--secondary:#bbd0d9;--accent:#f4ce83;--mint:#9edcc5}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--base);color:var(--text);font:16px/1.6 "Segoe UI","Noto Sans","Microsoft YaHei",Tahoma,sans-serif}
+a{color:var(--accent);text-decoration-thickness:.08em;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.shell{width:min(100% - 32px,1080px);margin-inline:auto}
+.masthead{border-block-end:1px solid var(--line)}
+.masthead .shell{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;min-height:70px;flex-wrap:wrap;padding-block:12px}
+.site-brand{color:var(--accent);font-size:1.18rem;font-weight:750;letter-spacing:.08em;text-decoration:none}
+.languages{display:flex;gap:5px;flex-wrap:wrap}
+.languages a{padding:5px 8px;color:var(--text);border:1px solid transparent;border-radius:6px;text-decoration:none;font-size:.88rem}
+.languages a[aria-current="true"]{color:var(--accent);border-color:var(--line);background:var(--surface)}
+article[hidden]{display:none}
+.guide-title{padding:44px 0 25px;border-block-end:1px solid var(--line)}
+.version{color:var(--mint);font-size:.88rem;font-weight:650;letter-spacing:.04em;margin:0}
+h1,h2,p,figure{margin:0}
+h1{margin-block:6px 9px;font-size:clamp(1.95rem,5vw,3.05rem);line-height:1.13;max-width:31ch;letter-spacing:-.025em}
+.description{max-width:70ch;color:var(--secondary);font-size:1.05rem}
+.access{display:flex;flex-wrap:wrap;gap:8px 20px;margin-block-start:17px}
+.access a{display:inline-block;min-height:35px;padding-block:4px}
+.guide-main{display:grid;grid-template-columns:224px minmax(0,1fr);gap:36px;align-items:start;padding-block:26px 52px}
+.guide-toc{position:sticky;top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.89rem}
+.guide-toc h2{font-size:.94rem;margin-block-end:6px}
+.guide-toc ol{padding-inline-start:1.35em;margin:0}
+.guide-toc li{padding-block:3px}
+.guide-toc a{color:var(--secondary);text-decoration:none}
+.guide-toc a:hover{color:var(--accent);text-decoration:underline}
+.chapter{padding:20px 0;border-block-end:1px solid var(--line);scroll-margin-top:18px}
+.chapter:first-child{padding-block-start:0}
+.chapter h2{font-size:clamp(1.19rem,2.2vw,1.57rem);line-height:1.3;margin-block-end:8px;display:flex;align-items:baseline;gap:.6em}
+.chapter h2 .number{font-size:.76em;color:var(--mint);font-variant-numeric:tabular-nums}
+.chapter p + p{margin-block-start:8px}
+.chapter ol,.chapter ul{padding-inline-start:1.45em;margin:8px 0 0}
+.chapter li + li{margin-block-start:6px}
+.chapter li::marker{color:var(--accent)}
+.callout{background:var(--surface);border-inline-start:3px solid var(--accent);border-radius:5px;padding:10px 12px;margin-block-start:12px}
+figure{margin-block-start:15px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+figcaption{color:var(--secondary);font-size:.88em;margin-block-start:5px}
+table{width:100%;max-width:560px;border-collapse:collapse;margin-block-start:13px;font-variant-numeric:tabular-nums}
+th,td{border-block-end:1px solid var(--line);padding:5px 9px;text-align:start}
+th{background:var(--surface);color:var(--accent)}
+td:last-child,th:last-child{text-align:end}
+.guide-footer{padding-block:16px 25px;border-block-start:1px solid var(--line);color:var(--secondary)}
+.pdf-link{display:none}
+@media(max-width:740px){
+  .guide-main{grid-template-columns:minmax(0,1fr);gap:18px}
+  .guide-toc{position:static}
+  .guide-title{padding-block-start:28px}
+}
+@media print{
+  @page{size:A4;margin:12mm 14mm 14mm}
+  :root{color-scheme:light;--base:#fff;--surface:#edf4f5;--line:#c6d5d9;--text:#172e38;--secondary:#38535e;--accent:#246071;--mint:#286e5b}
+  body{font-size:10.55pt;line-height:1.44}
+  .shell{width:auto;margin:0}
+  .masthead,.guide-toc,.access{display:none}
+  .guide-title{padding:0 0 7pt}
+  h1{font-size:25pt;max-width:none;line-height:1.12}
+  .description{font-size:11pt}
+  .guide-main{display:block;padding:0}
+  .chapter{padding:7pt 0}
+  .chapter:first-child{padding-block-start:8pt}
+  .chapter h2{font-size:14pt;break-after:avoid}
+  .chapter:last-child{break-inside:avoid}
+  .chapter ol,.chapter ul{margin-block-start:5pt}
+  .chapter li + li{margin-block-start:3pt}
+  .chapter li,.callout,figure,tr{break-inside:avoid}
+  .callout{padding:6pt 8pt;margin-block-start:6pt}
+  figure{margin-block-start:8pt}
+  figure img{max-height:58mm;width:auto;max-width:100%;object-fit:contain;border-radius:3px}
+  figcaption{font-size:8.8pt}
+  a{color:var(--accent)}
+  .guide-footer{padding:8pt 0 0;margin-block-start:8pt;font-size:9pt}
+  .pdf-link{display:inline}
+}

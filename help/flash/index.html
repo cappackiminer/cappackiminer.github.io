@@ -1,104 +1,298 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAPPA Flash kullanım rehberi</title><style>
-*{box-sizing:border-box}
-:root{font-family:"Segoe UI","Microsoft YaHei",Tahoma,sans-serif;color:#17303d;background:#e9f0f2;color-scheme:light}
-body{margin:0}
-[hidden]{display:none!important}
-nav{color:#fff;background:#102833}
-nav>div{width:min(100% - 32px,850px);margin:auto;min-height:56px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0}
-nav b{color:#f3cc78;margin-inline-end:auto}
-nav a,nav select{font:inherit;padding:6px 9px;color:#fff;background:#173a47;border:1px solid #64818b;border-radius:5px}
-nav a{text-decoration:none}
-article{width:min(100% - 28px,850px);margin:22px auto;background:white;border:1px solid #c7d6dd;border-radius:10px;overflow:hidden}
-header{padding:23px 28px 20px;background:#102833;color:#fff;border-bottom:3px solid #c39143}
-.version{color:#f0cb80;font-size:13px;font-weight:700}
-h1{font-size:clamp(24px,5vw,36px);line-height:1.19;margin:5px 0 8px}
-header p{color:#e1edf0;margin:0;line-height:1.55}
-main>article>div{padding:19px 28px 24px}
-ol{padding:0;list-style:none;margin:0}
-li{display:grid;grid-template-columns:27px minmax(0,1fr);gap:11px;padding:11px 0;border-bottom:1px solid #dce7eb;break-inside:avoid}
-li:last-child{border:none}
-.index{display:grid;place-items:center;border-radius:50%;width:26px;height:26px;background:#f4e7ca;color:#573a13;font-weight:700}
-h2{margin:0 0 3px;font-size:17px;line-height:1.3}
-li p{margin:0;font-size:14px;line-height:1.53;overflow-wrap:anywhere}
-figure{margin:0 0 10px;break-inside:avoid}
-figure img{display:block;width:100%;border-radius:6px}
-.flash-preview-frame{display:block;background:#091827;border-radius:6px}
-.flash-preview-image{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,80.35% 10%,80.35% 30.25%,83.45% 30.25%,83.45% 10%,80.35% 10%,0 0)}
-figcaption{font-size:12px;color:#48606b;margin-top:5px}
-footer{margin:11px 0 0;padding-top:11px;border-top:1px solid #dce7eb;font-size:12px}
-footer a{color:#19516b}
-@media(max-width:480px){header,main>article>div{padding-inline:16px}nav b{width:100%}}
-@page{size:A4;margin:13mm}
-@media print{
-  :root{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  nav{display:none}
-  article{width:100%;margin:0;border:none;border-radius:0}
-  header{padding:15px 19px}
-  h1{font-size:27px}
-  header p,li p{font-size:12px}
-  main>article>div{padding:12px 17px 0}
-  li{padding:8px 0}
-  h2{font-size:15px}
-  footer{margin-top:6px}
-}
-</style></head><body>
-<nav><div><b dir="ltr">CAPPA Flash</b><a id="home" href="../../">Uygulamalara dön</a><select id="language" aria-label="Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh">简体中文</option><option value="id">Bahasa Indonesia</option></select><a id="pdf" href="CAPPA-Flash-User-Guide-TR.pdf?v=20261126" download>PDF indir</a></div></nav><main>
-<article lang="tr" dir="ltr" id="guide-tr"><header><div class="version" dir="ltr">Windows · 1.2.03</div><h1>CAPPA Flash kullanım rehberi</h1><p>Windows 1.2.03 için cüzdanlar, mining ayarları, ROOT ve PROOF, göstergeler ve yedekleme.</p></header><div><figure><picture class="flash-preview-frame"><img class="flash-preview-image" width="1280" height="200" src="../../assets/flash-preview-v1200.png" alt="Örnek gösterge değerleriyle CAPPA Flash üst çubuğu."></picture><figcaption>Örnek gösterge değerleriyle CAPPA Flash üst çubuğu.</figcaption></figure><ol><li id="tr-step-1"><bdi class="index">1</bdi><div><h2>Cüzdan ekle ve başlat</h2><p>Ekle düğmesiyle cüzdanı kaydet ve AN Wallet ile QR bağlantısını onayla. Lisanslı cüzdanı kartındaki Başlat düğmesiyle veya üstteki yeşil düğmeyle başlat. Bağlantı istenirse karttaki ↻ ile QR’ı yenile.</p></div></li>
-<li id="tr-step-2"><bdi class="index">2</bdi><div><h2>Motor sayısı ve TAP aralığı</h2><p>Menüden 1, 2 veya 3 motor seç ve yeniden başlatmayı onayla. TAP aralığı 0 sn (ek bekleme yok) veya 1 sn olabilir. Yeni ayar sonraki TAP oturumunda uygulanır.</p></div></li>
-<li id="tr-step-3"><bdi class="index">3</bdi><div><h2>Otomatik zamanlama</h2><p>Ön kazım otomatik yürür. Eski cüzdan başlatma gecikmesi, ön kazım düğmesi ve mesaj geçerliliği ayarı menüden kaldırıldı. İmzalı ROOT ve PROOF 60 dakika geçerli. Yeniden deneme normalde 2 sn, mini-epoch’un son dakikasında 1 sn.</p></div></li>
-<li id="tr-step-4"><bdi class="index">4</bdi><div><h2>TAP, ROOT, PROOF ve ödül</h2><p>TAP çizgisi oturumdaki ilerlemeyi, ACCEPT ağın kabul ettiği oturumları gösterir. Canlı sonuç bildirimi kaçarsa Flash PROOF’un işlendiği mini-epoch’u ve kabul durumunu zincirden arar. EPOCH ve DAILY REWARD, doğrulanan ödülleri gösterir.</p></div></li>
-<li id="tr-step-5"><bdi class="index">5</bdi><div><h2>Göstergeler, yedek ve günlükler</h2><p>5m AVG, ağdaki tamamlanmış beş dakikalık pencerenin ortalama ödülünü gösterir. Ağ sağlığı, TPS, CPU, RAM ve satır kotaları üst çubuktadır. Cüzdan yedeği için BACKUP’ı, destek için menüdeki Loglar → Log Kaydet’i kullan.</p></div></li>
-<li id="tr-step-6"><bdi class="index">6</bdi><div><h2>Android</h2><p>Android’de CAPPA Flash paketi bulunur. Bu rehberdeki motor ve lisans dosyası adımları Flash Windows içindir.</p></div></li></ol><footer><a href="https://cappackiminer.github.io/" dir="ltr">cappackiminer.github.io</a></footer></div></article>
-<article lang="en" dir="ltr" id="guide-en" hidden><header><div class="version" dir="ltr">Windows · 1.2.03</div><h1>CAPPA Flash user guide</h1><p>Wallet setup, mining settings, ROOT and PROOF, dashboard indicators, and backup for Windows 1.2.03.</p></header><div><figure><picture class="flash-preview-frame"><img class="flash-preview-image" width="1280" height="200" src="../../assets/flash-preview-v1200.png" alt="CAPPA Flash toolbar with sample indicator values."></picture><figcaption>CAPPA Flash toolbar with sample indicator values.</figcaption></figure><ol><li id="en-step-1"><bdi class="index">1</bdi><div><h2>Add a wallet and start mining</h2><p>Use Add to save a wallet, then approve the QR connection in AN Wallet. Start a licensed wallet from its card or use the green button to start eligible wallets. If a card asks you to reconnect, use its ↻ button to get a new QR.</p></div></li>
-<li id="en-step-2"><bdi class="index">2</bdi><div><h2>Engine count and TAP interval</h2><p>Select 1, 2, or 3 engines in the menu and confirm the restart. Choose a TAP interval of 0 s (no added wait) or 1 s. This applies to the next TAP session.</p></div></li>
-<li id="en-step-3"><bdi class="index">3</bdi><div><h2>Automatic timing</h2><p>Premine runs automatically. The old wallet start delay, Premine toggle, and signed-message lifetime control have been removed. Signed ROOT and PROOF messages are valid for 60 minutes. They retry every 2 s in general and every 1 s in the last minute of the mini-epoch.</p></div></li>
-<li id="en-step-4"><bdi class="index">4</bdi><div><h2>TAP, ROOT, PROOF, and rewards</h2><p>The TAP bar shows session progress. ACCEPT shows sessions accepted by the network. If the live result is missed, Flash looks up the PROOF result and the mini-epoch in which it was processed on-chain. EPOCH and DAILY REWARD show verified rewards.</p></div></li>
-<li id="en-step-5"><bdi class="index">5</bdi><div><h2>Dashboard, backup, and logs</h2><p>5m AVG shows the network’s average reward for a completed five-minute window. The toolbar shows network health, TPS, CPU, RAM, and row quotas. Use BACKUP to save wallets and Logs → Save log to share diagnostics with support.</p></div></li>
-<li id="en-step-6"><bdi class="index">6</bdi><div><h2>Android</h2><p>CAPPA Flash is available on Android. The engine and license-file steps in this guide apply to Flash for Windows.</p></div></li></ol><footer><a href="https://cappackiminer.github.io/" dir="ltr">cappackiminer.github.io</a></footer></div></article>
-<article lang="ru" dir="ltr" id="guide-ru" hidden><header><div class="version" dir="ltr">Windows · 1.2.03</div><h1>Руководство пользователя CAPPA Flash</h1><p>Кошельки, настройки майнинга, ROOT и PROOF, индикаторы и резервное копирование в Windows 1.2.03.</p></header><div><figure><picture class="flash-preview-frame"><img class="flash-preview-image" width="1280" height="200" src="../../assets/flash-preview-v1200.png" alt="Панель CAPPA Flash с демонстрационными показателями."></picture><figcaption>Панель CAPPA Flash с демонстрационными показателями.</figcaption></figure><ol><li id="ru-step-1"><bdi class="index">1</bdi><div><h2>Добавьте кошелёк и запустите майнинг</h2><p>Сохраните кошелёк кнопкой добавления и подтвердите QR-подключение в AN Wallet. Запустите лицензированный кошелёк из его карточки или используйте зелёную кнопку для доступных кошельков. Кнопка ↻ создаёт новый QR для подключения.</p></div></li>
-<li id="ru-step-2"><bdi class="index">2</bdi><div><h2>Движки и интервал TAP</h2><p>Выберите в меню 1, 2 или 3 движка и подтвердите перезапуск. Интервал TAP 0 с убирает дополнительную паузу, также доступна 1 с. Настройка действует со следующего сеанса.</p></div></li>
-<li id="ru-step-3"><bdi class="index">3</bdi><div><h2>Автоматическое расписание</h2><p>Предварительный расчёт выполняется автоматически. Задержка запуска кошельков, выключатель предварительного расчёта и настройка срока сообщения удалены. Подписанные ROOT и PROOF действуют 60 минут. Интервал повторов составляет 2 с и сокращается до 1 с в последнюю минуту мини-эпохи.</p></div></li>
-<li id="ru-step-4"><bdi class="index">4</bdi><div><h2>TAP, ROOT, PROOF и награды</h2><p>Полоса TAP показывает ход сеанса, ACCEPT отражает принятые сетью сеансы. При пропуске уведомления Flash ищет в цепочке результат PROOF и мини-эпоху его обработки. EPOCH и DAILY REWARD показывают подтверждённые награды.</p></div></li>
-<li id="ru-step-5"><bdi class="index">5</bdi><div><h2>Показатели, резервная копия и журналы</h2><p>5m AVG показывает среднюю награду сети за завершённый пятиминутный период. На панели есть состояние сети, TPS, загрузка CPU и RAM, лимиты строк. Сохраните кошельки через BACKUP. Для поддержки сохраните журнал из меню.</p></div></li>
-<li id="ru-step-6"><bdi class="index">6</bdi><div><h2>Android</h2><p>Для Android доступен CAPPA Flash. Настройки движков и импорт файла описаны для Flash на Windows.</p></div></li></ol><footer><a href="https://cappackiminer.github.io/" dir="ltr">cappackiminer.github.io</a></footer></div></article>
-<article lang="ar" dir="rtl" id="guide-ar" hidden><header><div class="version" dir="ltr">Windows · 1.2.03</div><h1>دليل استخدام CAPPA Flash</h1><p>إعداد المحافظ والتعدين وROOT وPROOF والمؤشرات والنسخ الاحتياطي على Windows 1.2.03.</p></header><div><figure><picture class="flash-preview-frame"><img class="flash-preview-image" width="1280" height="200" src="../../assets/flash-preview-v1200.png" alt="شريط CAPPA Flash مع قيم توضيحية للمؤشرات."></picture><figcaption>شريط CAPPA Flash مع قيم توضيحية للمؤشرات.</figcaption></figure><ol><li id="ar-step-1"><bdi class="index">1</bdi><div><h2>أضف محفظة وابدأ التعدين</h2><p>احفظ المحفظة بزر الإضافة، ثم وافق على اتصال QR في AN Wallet. شغّل المحفظة المرخصة من بطاقتها، أو شغّل المحافظ المؤهلة بالزر الأخضر. استخدم ↻ لإنشاء رمز QR جديد عند طلب إعادة الاتصال.</p></div></li>
-<li id="ar-step-2"><bdi class="index">2</bdi><div><h2>المحركات والفاصل بين عمليات TAP</h2><p>اختر 1 أو 2 أو 3 محركات من القائمة وأكّد إعادة التشغيل. اختر 0 ثانية دون انتظار إضافي أو ثانية واحدة بين عمليات TAP. يطبّق الإعداد في الجلسة التالية.</p></div></li>
-<li id="ar-step-3"><bdi class="index">3</bdi><div><h2>التوقيت التلقائي</h2><p>يعمل الحساب المسبق تلقائيًا. أزيل تأخير بدء المحافظ وزر الحساب المسبق وإعداد صلاحية الرسالة. صلاحية رسائل ROOT وPROOF الموقّعة 60 دقيقة. تتكرر المحاولة كل ثانيتين وعند الدقيقة الأخيرة من الحقبة المصغرة كل ثانية.</p></div></li>
-<li id="ar-step-4"><bdi class="index">4</bdi><div><h2>TAP وROOT وPROOF والمكافآت</h2><p>يعرض شريط TAP تقدم الجلسة ويعرض ACCEPT الجلسات المقبولة في الشبكة. عند فقد إشعار النتيجة المباشر يبحث Flash في السلسلة عن نتيجة PROOF والحقبة المصغرة التي عولج فيها. يعرض EPOCH وDAILY REWARD المكافآت المؤكدة.</p></div></li>
-<li id="ar-step-5"><bdi class="index">5</bdi><div><h2>المؤشرات والنسخ الاحتياطي والسجلات</h2><p>يعرض 5m AVG متوسط مكافأة الشبكة لفترة مكتملة من خمس دقائق. يتضمن الشريط صحة الشبكة وTPS وحمل CPU وRAM وحصص الصفوف. احفظ المحافظ عبر BACKUP واحفظ السجل من القائمة عند طلب الدعم.</p></div></li>
-<li id="ar-step-6"><bdi class="index">6</bdi><div><h2>Android</h2><p>يتوفر CAPPA Flash على Android. خطوات المحركات وملف الترخيص هنا تخص Flash على Windows.</p></div></li></ol><footer><a href="https://cappackiminer.github.io/" dir="ltr">cappackiminer.github.io</a></footer></div></article>
-<article lang="zh" dir="ltr" id="guide-zh" hidden><header><div class="version" dir="ltr">Windows · 1.2.03</div><h1>CAPPA Flash 用户指南</h1><p>Windows 1.2.03 的钱包、挖矿设置、ROOT、PROOF、状态指标与备份指南。</p></header><div><figure><picture class="flash-preview-frame"><img class="flash-preview-image" width="1280" height="200" src="../../assets/flash-preview-v1200.png" alt="CAPPA Flash 工具栏，图中数值为示例。"></picture><figcaption>CAPPA Flash 工具栏，图中数值为示例。</figcaption></figure><ol><li id="zh-step-1"><bdi class="index">1</bdi><div><h2>添加钱包并开始挖矿</h2><p>使用添加按钮保存钱包，在 AN Wallet 中确认二维码连接。点击钱包卡片的开始按钮启动已授权钱包，或使用绿色按钮启动符合条件的钱包。需要重新连接时点击 ↻ 获取新二维码。</p></div></li>
-<li id="zh-step-2"><bdi class="index">2</bdi><div><h2>引擎和 TAP 间隔</h2><p>在菜单中选择 1、2 或 3 个引擎，然后确认重启。TAP 间隔可设为 0 秒（无额外等待）或 1 秒，下次 TAP 会话生效。</p></div></li>
-<li id="zh-step-3"><bdi class="index">3</bdi><div><h2>自动计时</h2><p>预挖自动运行。旧版钱包启动延迟、预挖开关和签名消息有效期设置已移除。签名后的 ROOT 和 PROOF 有效期为 60 分钟，通常每 2 秒重试一次，迷你纪元最后一分钟改为每秒一次。</p></div></li>
-<li id="zh-step-4"><bdi class="index">4</bdi><div><h2>TAP、ROOT、PROOF 和奖励</h2><p>TAP 进度条显示会话进度，ACCEPT 显示网络已接受的会话。实时结果通知丢失时，Flash 会在链上查询 PROOF 是否被接受及其处理所在的迷你纪元。EPOCH 和 DAILY REWARD 显示已验证的奖励。</p></div></li>
-<li id="zh-step-5"><bdi class="index">5</bdi><div><h2>仪表、备份和日志</h2><p>5m AVG 显示网络已结束的五分钟窗口的平均奖励。工具栏显示网络健康、TPS、CPU、RAM 和行配额。使用 BACKUP 保存钱包，需要支持时可从菜单保存诊断日志。</p></div></li>
-<li id="zh-step-6"><bdi class="index">6</bdi><div><h2>Android</h2><p>Android 提供 CAPPA Flash。本指南的引擎和许可文件步骤适用于 Windows 版 Flash。</p></div></li></ol><footer><a href="https://cappackiminer.github.io/" dir="ltr">cappackiminer.github.io</a></footer></div></article>
-<article lang="id" dir="ltr" id="guide-id" hidden><header><div class="version" dir="ltr">Windows · 1.2.03</div><h1>Panduan pengguna CAPPA Flash</h1><p>Dompet, pengaturan mining, ROOT dan PROOF, indikator, serta pencadangan untuk Windows 1.2.03.</p></header><div><figure><picture class="flash-preview-frame"><img class="flash-preview-image" width="1280" height="200" src="../../assets/flash-preview-v1200.png" alt="Bilah CAPPA Flash dengan contoh nilai indikator."></picture><figcaption>Bilah CAPPA Flash dengan contoh nilai indikator.</figcaption></figure><ol><li id="id-step-1"><bdi class="index">1</bdi><div><h2>Tambahkan dompet dan mulai mining</h2><p>Simpan dompet dengan tombol tambah, lalu setujui koneksi QR di AN Wallet. Jalankan dompet berlisensi dari kartunya atau gunakan tombol hijau untuk dompet yang memenuhi syarat. Gunakan ↻ untuk QR baru jika diminta menyambungkan ulang.</p></div></li>
-<li id="id-step-2"><bdi class="index">2</bdi><div><h2>Jumlah mesin dan interval TAP</h2><p>Pilih 1, 2, atau 3 mesin dari menu dan konfirmasikan mulai ulang. Interval TAP 0 detik berarti tanpa jeda tambahan, dan tersedia pilihan 1 detik. Pengaturan berlaku pada sesi TAP berikutnya.</p></div></li>
-<li id="id-step-3"><bdi class="index">3</bdi><div><h2>Waktu otomatis</h2><p>Premine berjalan otomatis. Jeda awal dompet, sakelar Premine, dan pengaturan masa berlaku pesan telah dihapus. Pesan ROOT dan PROOF bertanda tangan berlaku 60 menit. Percobaan ulang biasanya setiap 2 detik dan setiap 1 detik pada menit terakhir mini-epoch.</p></div></li>
-<li id="id-step-4"><bdi class="index">4</bdi><div><h2>TAP, ROOT, PROOF, dan hadiah</h2><p>Bilah TAP menunjukkan kemajuan sesi. ACCEPT menunjukkan sesi yang diterima jaringan. Jika pemberitahuan langsung terlewat, Flash mencari hasil PROOF dan mini-epoch pemrosesannya di rantai. EPOCH dan DAILY REWARD menunjukkan hadiah yang sudah diverifikasi.</p></div></li>
-<li id="id-step-5"><bdi class="index">5</bdi><div><h2>Indikator, cadangan, dan log</h2><p>5m AVG menunjukkan rata-rata hadiah jaringan untuk jendela lima menit yang telah selesai. Bilah status menampilkan kesehatan jaringan, TPS, CPU, RAM, dan kuota baris. Simpan cadangan dompet lewat BACKUP dan simpan log dari menu untuk dukungan.</p></div></li>
-<li id="id-step-6"><bdi class="index">6</bdi><div><h2>Android</h2><p>CAPPA Flash tersedia di Android. Langkah mesin dan berkas lisensi di panduan ini berlaku untuk Flash Windows.</p></div></li></ol><footer><a href="https://cappackiminer.github.io/" dir="ltr">cappackiminer.github.io</a></footer></div></article></main><script>
-const options={"tr":{"file":"CAPPA-Flash-User-Guide-TR.pdf?v=20261126","back":"Uygulamalara dön","download":"PDF indir"},"en":{"file":"CAPPA-Flash-User-Guide-EN.pdf?v=20261126","back":"Back to apps","download":"Download PDF"},"ru":{"file":"CAPPA-Flash-User-Guide-RU.pdf?v=20261126","back":"К приложениям","download":"Скачать PDF"},"ar":{"file":"CAPPA-Flash-User-Guide-AR.pdf?v=20261126","back":"العودة إلى التطبيقات","download":"تنزيل PDF"},"zh":{"file":"CAPPA-Flash-User-Guide-ZH.pdf?v=20261126","back":"返回应用","download":"下载 PDF"},"id":{"file":"CAPPA-Flash-User-Guide-ID.pdf?v=20261126","back":"Kembali ke aplikasi","download":"Unduh PDF"}};
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CAPPA IQ’yu kurun veya güncelleyin, Acki Nacki cüzdanlarını bağlayıp lisanslayın, madenciliği başlatın ve ana ekranı okuyun."><title>Windows için CAPPA IQ v1.3.05 | CAPPA IQ v1.3.05</title><link rel="icon" href="../../cappa-logo.png"><link rel="stylesheet" href="../guide.css?v=iq-1305-guide-20261204"></head><body><header class="masthead"><div class="shell"><a class="site-brand" href="../../">CAPPA</a><nav class="languages" aria-label="Language"><a lang="tr" hreflang="tr" href="#tr">Türkçe</a><a lang="en" hreflang="en" href="#en">English</a><a lang="ru" hreflang="ru" href="#ru">Русский</a><a lang="ar" hreflang="ar" href="#ar">العربية</a><a lang="zh" hreflang="zh" href="#zh">简体中文</a><a lang="id" hreflang="id" href="#id">Indonesia</a></nav></div></header><main><article id="tr" lang="tr" dir="ltr" data-title="Windows için CAPPA IQ v1.3.05">
+<header class="guide-title shell"><p class="version" dir="ltr">CAPPA IQ v1.3.05 · Windows x64</p><h1>Windows için CAPPA IQ v1.3.05</h1><p class="description">CAPPA IQ’yu kurun veya güncelleyin, Acki Nacki cüzdanlarını bağlayıp lisanslayın, madenciliği başlatın ve ana ekranı okuyun.</p><nav class="access"><a href="https://github.com/cappackiminer/CappAckiMiner/releases/download/downloads-2026-10-18/CAPPA-IQ-v1.3.05-x64-Setup.exe?build=f28df408">Windows kurulumunu indir</a><a href="CAPPA-Flash-User-Guide-TR.pdf?v=iq-1305-guide-20261204" download="CAPPA-IQ-v1.3.05-User-Guide-TR.pdf">PDF indir</a><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#tr">Lisans alma rehberi</a></nav></header>
+<div class="guide-main shell"><nav class="guide-toc" aria-label="İçindekiler"><h2>İçindekiler</h2><ol>
+<li><a href="#tr-1">CAPPA IQ’yu kurun veya güncelleyin</a></li>
+<li><a href="#tr-2">Tek cüzdanı QR ile bağlayın</a></li>
+<li><a href="#tr-3">Birden çok adı QR sırasına yapıştırın</a></li>
+<li><a href="#tr-4">Lisans durumunu kontrol edin</a></li>
+<li><a href="#tr-5">Başlatma, durdurma ve AUTO</a></li>
+<li><a href="#tr-6">IQ, 5m AVG ve Accept oranını okuyun</a></li>
+<li><a href="#tr-7">Kompakt görünüm ve cüzdan istatistikleri</a></li>
+<li><a href="#tr-8">GPU, şifreli yedek ve sorun giderme</a></li>
+</ol></nav><div>
+<section class="chapter" id="tr-1"><h2><span class="number" aria-hidden="true">01</span>CAPPA IQ’yu kurun veya güncelleyin</h2>
+<p>CAPPA indirme sayfasından CAPPA IQ v1.3.05 Windows x64 kurulum dosyasını alın. Güncelleme yapıyorsanız şifreli cüzdan yedeği kaydedin, madenciliği durdurun ve yeni kurulumu çalıştırmadan önce açık uygulamadan tamamen çıkın. Kurulumdan sonra CAPPA IQ’yu açıp yuvarlak CAPPA logosuna tıklayın. Menüde v1.3.05 ve <strong>DİL</strong> seçicisini görebilirsiniz. Kayıtlı cüzdanlar ve ağ göstergeleri yüklenince cüzdan listenizi kontrol edin.</p>
+<aside class="callout">Kurulum dosyasının adı CAPPA-IQ-v1.3.05-x64-Setup.exe.</aside>
+</section>
+<section class="chapter" id="tr-2"><h2><span class="number" aria-hidden="true">02</span>Tek cüzdanı QR ile bağlayın</h2>
 
-    const picker = document.getElementById("language");
-    function selectLanguage(){
-      const [requested, step] = location.hash.slice(1).split("/");
-      const lang = Object.hasOwn(options, requested) ? requested : "tr";
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      document.querySelectorAll("article").forEach(guide => { guide.hidden = guide.lang !== lang; });
-      picker.value = lang;
-      const guide = document.getElementById("guide-" + lang);
-      document.title = guide.querySelector("h1").textContent;
-      const pdf = document.getElementById("pdf");
-      pdf.href = options[lang].file;
-      pdf.textContent = options[lang].download;
-      document.getElementById("home").textContent = options[lang].back;
-      if (/^[1-6]$/.test(step)) document.getElementById(lang + "-step-" + step).scrollIntoView();
+<ol><li>Cüzdan simgesinin yanındaki <strong>+</strong> düğmesiyle <strong>CÜZDAN EKLE</strong> panelini açın. <strong>Cüzdan hesap adı</strong> alanına AN Wallet’ta görünen cüzdan adını olduğu gibi yazın.</li><li><strong>CÜZDAN QR&#x27;I EKLE</strong> düğmesine basın. Telefonda AN Wallet ile ekrandaki yetkilendirme QR’ını okutun. Doğru hesabı seçtiğinizi kontrol edip telefondaki isteği onaylayın.</li><li>CAPPA IQ madencilik iznini doğrularken paneli açık tutun. İşlem bitince cüzdanın listeye geldiğini kontrol edin. Kayıtlı bir cüzdan için yeniden izin gerekiyorsa cüzdanın işlemlerinden <strong>QR ile yeniden bağla</strong> seçeneğini kullanın. Cüzdan çalışıyorsa önce durdurun.</li></ol>
+</section>
+<section class="chapter" id="tr-3"><h2><span class="number" aria-hidden="true">03</span>Birden çok adı QR sırasına yapıştırın</h2>
+
+<ol><li><strong>CÜZDAN EKLE → QR sırası</strong> bölümünü açın. Adları boşluk, satır sonu, virgül veya noktalı virgülle ayırarak yapıştırın ve <strong>Sıraya ekle</strong> düğmesine basın. Tekrarlanan adlar bir kez eklenir.</li><li><strong>Başlat / devam et</strong> düğmesine basın. Ekrandaki cüzdanın QR’ını okutun, telefonda onaylayın ve doğrulama tamamlanınca gelen sıradaki QR’a geçin. Önceden kaydedilmiş madencilik anahtarı hâlâ doğrulanabiliyorsa sıra yeni QR olmadan ilerleyebilir.</li><li>Ara vermek için <strong>Duraklat</strong>, sürdürmek için <strong>Başlat / devam et</strong> düğmesini kullanın. Doğrulama başarısız olursa yeniden deneyin veya <strong>Cüzdanı atla</strong> düğmesine basın. Seçenek görünürse <strong>Cüzdan QR’ını yenile</strong> yeni izin ister. Bağlanan, atlanan ve kalan cüzdan sayılarını panelden izleyin.</li></ol>
+</section>
+<section class="chapter" id="tr-4"><h2><span class="number" aria-hidden="true">04</span>Lisans durumunu kontrol edin</h2>
+<p>Yuvarlak CAPPA logosundan <strong>Lisans Al / Yenile</strong> ekranına girin. Satırlarda cüzdan adını ve lisans durumunu kontrol edin. Tarihli lisansların bitişi görünür, süresiz olanlar <strong>Süresiz</strong> yazar. Veri bulunamazsa <strong>Lisans durumu bilinmiyor</strong> görünür. <strong>Sadece lisanssızları seç</strong> düğmesi, lisanssız veya süresi dolduğu doğrulanmış cüzdanları seçer. Kutuları tek tek değiştirebilirsiniz. Bir faturaya en fazla 200 cüzdan eklenebilir.</p>
+<aside class="callout">Ödeme ve onay işlemleri için bu sayfanın üstündeki ayrı lisans kılavuzuna bakın. Açık faturada gösterilen alıcıyı, para birimini ve kesin tutarı kullanın.</aside>
+</section>
+<section class="chapter" id="tr-5"><h2><span class="number" aria-hidden="true">05</span>Başlatma, durdurma ve AUTO</h2>
+
+<ul><li>Yeşil <strong>TÜMÜNÜ BAŞLAT</strong> düğmesi uygun cüzdanlara başlatma isteği gönderir. Hazır cüzdan sayısını kontrol edin. Yüklenmekte olan cüzdanlar sıraya alınabilir. Madencilik için cüzdan izni ve geçerli lisans gerekir. Kırmızı <strong>TÜMÜNÜ DURDUR</strong> düğmesi tüm grubu durdurur.</li><li>Tek cüzdanı yönetmek için o cüzdanın işlemlerinden <strong>Cüzdanı başlat</strong> veya <strong>Cüzdanı durdur</strong> düğmesini kullanın. <strong>AUTO</strong>, cüzdanın otomatik başlamasını yönetir. Cüzdanı beklemeye almak için <strong>Cüzdanı durdur</strong>, yeniden çalıştırmak için <strong>Cüzdanı başlat</strong> düğmesine basın.</li><li>Çalışan cüzdan sayısını, cüzdan durumunu ve iki epoch sayacını birlikte okuyun. Ağ senkronu, IQ beklemesi veya mini-epoch sınırı, hazır görünen bir cüzdanın başlama zamanını etkileyebilir.</li></ul>
+</section>
+<section class="chapter" id="tr-6"><h2><span class="number" aria-hidden="true">06</span>IQ, 5m AVG ve Accept oranını okuyun</h2>
+
+<ul><li><strong>5m AVG</strong> yanındaki <strong>IQ</strong> düğmesine basın, açılan panelden ON/OFF seçin. Tolerans ilk dört saat %2,5 ile başlar. Ardından doğrulanmış saatlik referans ilerledikçe saatte 0,5 yüzde puan artar. IQ tercihi açıkken günlük epoch duraklaması atlanır. Tahmini son dört saatte IQ otomatik OFF görünür. Yeni günlük epoch’ta kayıtlı tercih döner.</li><li>Saatlik referans tamamlanmış 262 mini-epoch üzerinden hesaplanır. <strong>5m AVG</strong>, son doğrulanmış 1.000 blokluk dönemde pozitif ödeme alan cüzdanların ortalamasıdır. Düğmeye tıklayarak son 15 saati 5 dk, 15 dk veya 1 saat görünümünde inceleyin. Yeşil, ortalamanın IQ eşiğine ulaştığını gösterir. Mini-epoch içinde yeşil gelirse süre ve diğer başlatma koşulları uygunsa bekleyen cüzdan çalışmaya geçebilir.</li><li>IQ etkinken <strong>Accept oranı</strong> hesaplanmaz, göstergesi ve geçmişi gizlenir. IQ kapalıyken, son dört saat dahil, <strong>⋮</strong> düğmesinde kaydedilen son 20 epoch’a kadar sonuç bulunur. Oran, epoch içinde gelen SDK onaylarının günlük TAP sınırına ulaşmamış uygun AUTO cüzdanlara bölünmesidir. Gecikmiş onaylar geldiklerinde sayılır ve oran %100’ü aşabilir. <strong>Network health</strong>, TPS, ROOT ve PROOF ayrı göstergelerdir.</li></ul>
+</section>
+<section class="chapter" id="tr-7"><h2><span class="number" aria-hidden="true">07</span>Kompakt görünüm ve cüzdan istatistikleri</h2>
+<p>Logo menüsünden <strong>Kompakt görünüm</strong> seçeneğiyle daha sık cüzdan satırlarına geçin. Cüzdanı açarak MamaBoard seviyesi, NACKL bakiyesi, epoch TAP sayısı, son ödül, günlük ödül ve kabul/ret sayılarını görün. Veri yüklenirken çizgi görünebilir. <strong>AUTO</strong> yanındaki küçük <strong>i</strong> yeşilken cüzdan genel istatistiklere dahil edilir, griyken çıkarılır. Cüzdan çalışmaya ve kendi kartındaki bilgileri göstermeye devam eder. Kompakt görünümün günlük TAP ortalaması, verisi bulunan ve istatistiklere dahil cüzdanları temel alır.</p>
+</section>
+<section class="chapter" id="tr-8"><h2><span class="number" aria-hidden="true">08</span>GPU, şifreli yedek ve sorun giderme</h2>
+
+<ul><li>Yeni profilde GPU modu kapalı başlar. Üstteki <strong>GPU</strong> düğmesi uyumlu OpenCL donanımında Hard TAP aramasını hızlandırabilir. Diğer aşamalarda ve gerektiğinde CPU kullanılır. Sistemin tepkisini CPU, RAM ve GPU göstergelerinden izleyin.</li><li><strong>BACKUP → .cappacki YEDEĞİ OLUŞTUR</strong> yoluyla şifreli yedeği kaydedin. Güçlü bir parola belirleyip iki kez girin. Dosyayı ve parolayı güvenli biçimde saklayın. Yüklemek için madenciliği durdurun, <strong>CÜZDAN YEDEĞİ İÇE AKTAR</strong> düğmesine basın ve o dosyanın parolasını girin.</li><li>Cüzdan bekliyorsa önce QR iznini, lisansı, AUTO durumunu ve IQ sinyalini kontrol edin. TPS, zorluk ve epoch sayaçları birlikte boşsa ağ bağlantısını ve senkron durumunu kontrol edin. Sorun sürüyorsa <strong>KAYITLAR → KAYDI KAYDET</strong> ile log alın ve olayın saatini, sürümü ve cüzdan durumunu not edin.</li></ul>
+</section>
+</div></div>
+<footer class="guide-footer shell"><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#tr">Lisans alma rehberi</a></footer>
+</article>
+<article id="en" lang="en" dir="ltr" data-title="CAPPA IQ v1.3.05 for Windows">
+<header class="guide-title shell"><p class="version" dir="ltr">CAPPA IQ v1.3.05 · Windows x64</p><h1>CAPPA IQ v1.3.05 for Windows</h1><p class="description">Install or update CAPPA IQ, connect and license your Acki Nacki wallets, start mining, and understand the readings in the main window.</p><nav class="access"><a href="https://github.com/cappackiminer/CappAckiMiner/releases/download/downloads-2026-10-18/CAPPA-IQ-v1.3.05-x64-Setup.exe?build=f28df408">Download Windows setup</a><a href="CAPPA-Flash-User-Guide-EN.pdf?v=iq-1305-guide-20261204" download="CAPPA-IQ-v1.3.05-User-Guide-EN.pdf">Download PDF</a><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#en">License purchase guide</a></nav></header>
+<div class="guide-main shell"><nav class="guide-toc" aria-label="Contents"><h2>Contents</h2><ol>
+<li><a href="#en-1">Install or update CAPPA IQ</a></li>
+<li><a href="#en-2">Connect one wallet with QR</a></li>
+<li><a href="#en-3">Paste multiple names into the QR queue</a></li>
+<li><a href="#en-4">Check licenses and prepare a payment</a></li>
+<li><a href="#en-5">Start, stop, and control AUTO</a></li>
+<li><a href="#en-6">Use IQ and read the network indicators</a></li>
+<li><a href="#en-7">Use wallet details and Compact view</a></li>
+<li><a href="#en-8">GPU, backup, and troubleshooting</a></li>
+</ol></nav><div>
+<section class="chapter" id="en-1"><h2><span class="number" aria-hidden="true">01</span>Install or update CAPPA IQ</h2>
+<p>Download the Windows x64 installer for CAPPA IQ v1.3.05 from the CAPPA downloads page. If you are updating, save an encrypted wallet backup, stop mining, and exit the existing app completely before running the new setup. Open CAPPA IQ after setup and click the round CAPPA logo. The menu shows v1.3.05 and the LANGUAGE selector. Allow the saved wallet list and the network indicators to load, then check that your wallets are present before starting.</p>
+<aside class="callout">Choose the installer named CAPPA-IQ-v1.3.05-x64-Setup.exe.</aside>
+</section>
+<section class="chapter" id="en-2"><h2><span class="number" aria-hidden="true">02</span>Connect one wallet with QR</h2>
+
+<ol><li>Click the <strong>+</strong> wallet button to open <strong>ADD WALLET</strong>. In <strong>Wallet account name</strong>, enter the exact account name shown in AN Wallet.</li><li>Click <strong>ADD WALLET QR</strong>. Scan the displayed authorization QR with AN Wallet on your phone. Check that the correct account is selected and approve the request there.</li><li>Leave the desktop connection open while CAPPA IQ verifies the mining permission. Check the wallet list after it finishes. If a saved wallet needs a replacement authorization, open its controls and choose <strong>Reconnect with QR</strong>. Stop that wallet first if it is mining.</li></ol>
+</section>
+<section class="chapter" id="en-3"><h2><span class="number" aria-hidden="true">03</span>Paste multiple names into the QR queue</h2>
+
+<ol><li>Open <strong>ADD WALLET → QR queue</strong>. Paste wallet names separated by spaces, line breaks, commas, or semicolons and click <strong>Add to queue</strong>. Duplicate names are consolidated.</li><li>Click <strong>Start / resume</strong>. Scan and approve the QR for the displayed wallet, then wait for verification before scanning the next one. The queue advances automatically after verification. A saved mining key that still verifies can pass without another scan.</li><li>Use <strong>Pause</strong> if you need to stop and <strong>Start / resume</strong> when ready. If verification fails, retry or use <strong>Skip wallet</strong>. When offered, <strong>Renew wallet QR</strong> requests a new approval for the saved wallet. The progress line shows connected, skipped, and remaining wallets and names the next one.</li></ol>
+</section>
+<section class="chapter" id="en-4"><h2><span class="number" aria-hidden="true">04</span>Check licenses and prepare a payment</h2>
+<p>Open the CAPPA logo menu and choose <strong>Enter / Renew License</strong>. Check the name and license label on each row. Dated licenses show the expiry, perpetual licenses say <strong>Perpetual</strong>, and an unavailable result shows <strong>License status unknown</strong>. <strong>Select unlicensed only</strong> selects wallets confirmed expired or unlicensed. You can still adjust individual checkboxes. A single invoice can contain up to 200 selected wallets.</p>
+<aside class="callout">Use the separate license guide linked at the top of this page for payment and verification steps. Follow the recipient, currency, and exact amount shown on the active invoice.</aside>
+</section>
+<section class="chapter" id="en-5"><h2><span class="number" aria-hidden="true">05</span>Start, stop, and control AUTO</h2>
+
+<ul><li>The green <strong>START ALL</strong> button requests a start for eligible wallets. Check the readiness count. Wallets still loading can be queued, and saved wallets need both valid mining authorization and a license. The red <strong>STOP ALL</strong> button stops the group.</li><li>Open a wallet’s controls to start or stop just that wallet. <strong>AUTO</strong> controls automatic starts for that wallet. Use the wallet’s <strong>Stop wallet</strong> action when you want to hold that wallet, or resume with <strong>Start wallet</strong>. A working wallet can alternate between sync, work, and submission states as mini-epochs move forward.</li><li>Watch <strong>RUNNING</strong>, both countdowns, and the wallet’s current status. An IQ hold or an upcoming epoch boundary can delay the start of a wallet that is otherwise ready.</li></ul>
+</section>
+<section class="chapter" id="en-6"><h2><span class="number" aria-hidden="true">06</span>Use IQ and read the network indicators</h2>
+
+<ul><li>Click <strong>IQ</strong> beside <strong>5m AVG</strong>, then use the ON/OFF button inside. The tolerance follows daily epoch time automatically. It starts at 2.5% for the first four hours, then rises by 0.5 percentage points each hour as a verified hourly reference becomes available. The saved IQ choice bypasses the Daily Epoch Pause. The final four estimated hours show IQ OFF automatically, and the saved IQ choice returns on the next day.</li><li>The hourly reference uses 262 completed mini-epochs. <strong>5m AVG</strong> shows the latest verified average among wallets with positive payments for the most recent qualified 1,000-block period. Open it for the 15-hour chart and 5 min, 15 min, or 1 hour views. Green means the average meets the IQ threshold. A green result can release a wallet already waiting in the current mini-epoch if the remaining time and other start conditions allow.</li><li><strong>Accept rate</strong> tracking pauses and its history closes while IQ is active. When IQ is off, including the final four hours, use <strong>⋮</strong> for up to 20 observed epochs. The rate counts SDK accepts received in the epoch divided by eligible AUTO wallets below the daily TAP cap. Late results count on arrival, so the percentage can exceed 100%. <strong>Network health</strong>, TPS, ROOT, and PROOF give separate readings.</li></ul>
+</section>
+<section class="chapter" id="en-7"><h2><span class="number" aria-hidden="true">07</span>Use wallet details and Compact view</h2>
+<p>Choose <strong>Compact view</strong> in the logo menu to show denser wallet rows. Open a wallet for MamaBoard level, NACKL balance, epoch TAPs, latest reward, daily reward, and accept/reject counts. A dash can mean that a reading is still being fetched. The small <strong>i</strong> next to <strong>AUTO</strong> includes the wallet in aggregate statistics when green and excludes it when gray. Its mining and own card information remain available. Compact view shows an average of the daily TAP counts available for included wallets.</p>
+</section>
+<section class="chapter" id="en-8"><h2><span class="number" aria-hidden="true">08</span>GPU, backup, and troubleshooting</h2>
+
+<ul><li>CAPPA IQ starts with GPU mode off on a fresh configuration. <strong>GPU</strong> can use a compatible OpenCL device for Hard TAP search. CPU work continues for the other stages and serves as fallback. Check the CPU, RAM, and GPU readings while mining to see how your machine responds.</li><li>Click <strong>BACKUP → EXPORT .cappacki BACKUP</strong>. Use a strong password, confirm it, and keep the file and password accessible to you. For import, stop mining, choose <strong>IMPORT WALLET BACKUP</strong>, and enter that backup’s password. The encrypted file contains wallet credentials.</li><li>If a wallet keeps waiting, check its QR authorization, license, AUTO status, and IQ signal. If TPS, difficulty, and epoch countdowns are missing together, wait for chain sync and check the network. For persistent problems use <strong>LOG → SAVE LOG</strong> and note the version, wallet status, and time of the incident.</li></ul>
+</section>
+</div></div>
+<footer class="guide-footer shell"><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#en">License purchase guide</a></footer>
+</article>
+<article id="ru" lang="ru" dir="ltr" data-title="CAPPA IQ v1.3.05 для Windows">
+<header class="guide-title shell"><p class="version" dir="ltr">CAPPA IQ v1.3.05 · Windows x64</p><h1>CAPPA IQ v1.3.05 для Windows</h1><p class="description">Установка, подключение и лицензирование кошельков Acki Nacki, запуск майнинга и чтение показателей CAPPA IQ.</p><nav class="access"><a href="https://github.com/cappackiminer/CappAckiMiner/releases/download/downloads-2026-10-18/CAPPA-IQ-v1.3.05-x64-Setup.exe?build=f28df408">Скачать для Windows</a><a href="CAPPA-Flash-User-Guide-RU.pdf?v=iq-1305-guide-20261204" download="CAPPA-IQ-v1.3.05-User-Guide-RU.pdf">Скачать PDF</a><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#ru">Покупка лицензии</a></nav></header>
+<div class="guide-main shell"><nav class="guide-toc" aria-label="Содержание"><h2>Содержание</h2><ol>
+<li><a href="#ru-1">Установите или обновите CAPPA IQ</a></li>
+<li><a href="#ru-2">Подключите один кошелёк через QR</a></li>
+<li><a href="#ru-3">Вставьте несколько имён в очередь QR</a></li>
+<li><a href="#ru-4">Проверьте лицензии кошельков</a></li>
+<li><a href="#ru-5">Управляйте майнингом и AUTO</a></li>
+<li><a href="#ru-6">Читайте IQ, 5m AVG и долю принятых</a></li>
+<li><a href="#ru-7">Используйте компактный вид и сведения о кошельках</a></li>
+<li><a href="#ru-8">GPU, резервная копия и диагностика</a></li>
+</ol></nav><div>
+<section class="chapter" id="ru-1"><h2><span class="number" aria-hidden="true">01</span>Установите или обновите CAPPA IQ</h2>
+<p>Скачайте установщик CAPPA IQ v1.3.05 для Windows x64 со страницы загрузок CAPPA. Перед обновлением сохраните зашифрованную резервную копию кошельков, остановите майнинг и полностью закройте приложение. Затем запустите установщик. После установки откройте CAPPA IQ и нажмите на круглый логотип CAPPA. В меню указана версия v1.3.05. Там же можно выбрать язык. Дождитесь загрузки сохранённых кошельков и показателей сети, затем проверьте список кошельков.</p>
+<aside class="callout">Имя установщика — CAPPA-IQ-v1.3.05-x64-Setup.exe.</aside>
+</section>
+<section class="chapter" id="ru-2"><h2><span class="number" aria-hidden="true">02</span>Подключите один кошелёк через QR</h2>
+
+<ol><li>Нажмите кнопку <strong>+</strong> возле значка кошелька. В панели добавления укажите точное имя аккаунта, которое отображается в AN Wallet.</li><li>Нажмите <strong>ДОБАВИТЬ КОШЕЛЁК ПО QR</strong>. Отсканируйте QR-код авторизации в приложении AN Wallet на телефоне. Убедитесь, что выбрали нужный аккаунт, и подтвердите запрос на телефоне.</li><li>Оставьте панель открытой, пока CAPPA IQ проверяет разрешение на майнинг. Когда проверка завершится, убедитесь, что кошелёк есть в списке. Для сохранённого кошелька с устаревшим разрешением откройте его действия и выберите повторное подключение по QR. Сначала остановите майнинг этого кошелька, если он работает.</li></ol>
+</section>
+<section class="chapter" id="ru-3"><h2><span class="number" aria-hidden="true">03</span>Вставьте несколько имён в очередь QR</h2>
+
+<ol><li>В панели добавления откройте <strong>QR queue</strong>. Вставьте имена, разделённые пробелами, переносами строк, запятыми или точками с запятой. Нажмите <strong>Add to queue</strong>. Повторы объединяются.</li><li>Нажмите <strong>Start / resume</strong>. Отсканируйте QR текущего кошелька и подтвердите запрос в AN Wallet. После успешной проверки появится следующий кошелёк. Если ранее сохранённый ключ майнинга по-прежнему проходит проверку, новый QR для него может не понадобиться.</li><li>Чтобы прервать очередь, нажмите <strong>Pause</strong>. Для продолжения нажмите <strong>Start / resume</strong>. Если проверка не завершилась, повторите попытку или выберите <strong>Skip wallet</strong>. Когда доступна кнопка <strong>Renew wallet QR</strong>, она запрашивает новое разрешение для сохранённого кошелька. Сверяйтесь со счётчиками подключённых, пропущенных и оставшихся кошельков.</li></ol>
+</section>
+<section class="chapter" id="ru-4"><h2><span class="number" aria-hidden="true">04</span>Проверьте лицензии кошельков</h2>
+<p>Откройте меню логотипа CAPPA и нажмите <strong>Получить / продлить</strong>. Проверьте имя кошелька и состояние лицензии в каждой строке. Для срочной лицензии отображается дата, для бессрочной — <strong>Perpetual</strong>. При отсутствии проверенных данных появится <strong>License status unknown</strong>. Кнопка <strong>Select unlicensed only</strong> оставляет выбранными кошельки с подтверждённо истёкшей или отсутствующей лицензией. Флажки можно менять вручную. В одном счёте может быть до 200 кошельков.</p>
+<aside class="callout">Порядок оплаты описан в отдельном руководстве по лицензиям по ссылке вверху страницы. Сверяйте получателя, валюту и точную сумму с открытым счётом.</aside>
+</section>
+<section class="chapter" id="ru-5"><h2><span class="number" aria-hidden="true">05</span>Управляйте майнингом и AUTO</h2>
+
+<ul><li>Зелёная кнопка запуска всех кошельков отправляет запрос для подходящих кошельков. Следите за счётчиком готовности. Кошельки, которые ещё загружаются, могут попасть в очередь запуска. Нужны действующее разрешение и лицензия. Красная кнопка останавливает все кошельки.</li><li>Откройте действия нужного кошелька для запуска или остановки по отдельности. Кнопка <strong>AUTO</strong> управляет автоматическими запусками этого кошелька. Чтобы оставить кошелёк в ожидании, остановите его. Для возобновления снова запустите.</li><li>Сверяйте число работающих кошельков, их состояния и два обратных отсчёта эпох. Синхронизация, ожидание сигнала IQ и граница мини-эпохи могут влиять на время запуска готового кошелька.</li></ul>
+</section>
+<section class="chapter" id="ru-6"><h2><span class="number" aria-hidden="true">06</span>Читайте IQ, 5m AVG и долю принятых</h2>
+
+<ul><li>Нажмите <strong>IQ</strong> рядом с <strong>5m AVG</strong> и переключите ON/OFF внутри панели. Первые четыре часа допустимое снижение составляет 2,5%. Дальше оно растёт на 0,5 процентного пункта за час вместе с подтверждённой часовой опорой. Сохранённое включение IQ отменяет паузу суточной эпохи. За последние четыре расчётных часа IQ показывает OFF, а при новой суточной эпохе действует сохранённая настройка.</li><li>Часовая опора берётся по 262 завершённым мини-эпохам. <strong>5m AVG</strong> — средняя фактически полученная выплата среди кошельков с положительной выплатой за последний проверенный период в 1 000 блоков. По нажатию открывается график за 15 часов с шагами 5 минут, 15 минут и 1 час. Зелёный означает достижение порога IQ. Если сигнал стал зелёным внутри мини-эпохи, ожидающий кошелёк может начать работу в ней при достаточном времени и выполнении остальных условий.</li><li>При активном IQ расчёт и история доли принятых скрыты. Когда IQ выключен, включая последние четыре часа, меню <strong>⋮</strong> показывает до 20 записанных эпох. Доля равна принятым SDK результатам, пришедшим в этом интервале, делённым на число подходящих AUTO-кошельков ниже суточного лимита TAP. Запоздалые результаты учитываются при получении. Поэтому значение может превысить 100%. Здоровье сети, TPS, ROOT и PROOF — отдельные показатели.</li></ul>
+</section>
+<section class="chapter" id="ru-7"><h2><span class="number" aria-hidden="true">07</span>Используйте компактный вид и сведения о кошельках</h2>
+<p>В меню логотипа выберите компактный вид, чтобы разместить больше строк. В сведениях кошелька видны уровень MamaBoard, баланс NACKL, число TAP эпохи, последняя и дневная награды, принятые и отклонённые результаты. Во время загрузки может отображаться прочерк. Зелёная кнопка <strong>i</strong> рядом с <strong>AUTO</strong> включает кошелёк в общую статистику, серая исключает его. Работа кошелька и сведения его карточки сохраняются. Компактный вид показывает среднее число суточных TAP по включённым кошелькам с доступными данными.</p>
+</section>
+<section class="chapter" id="ru-8"><h2><span class="number" aria-hidden="true">08</span>GPU, резервная копия и диагностика</h2>
+
+<ul><li>При новой настройке GPU выключен. Кнопка <strong>GPU</strong> может использовать совместимое устройство OpenCL для поиска Hard TAP. Процессор обслуживает остальные этапы и подхватывает работу в случае необходимости. Наблюдайте за нагрузкой CPU, RAM и GPU во время майнинга.</li><li>Откройте <strong>BACKUP → ЭКСПОРТ КОПИИ .cappacki</strong>. Придумайте надёжный пароль, повторите его и сохраните файл с паролем в безопасном месте. Для импорта остановите майнинг, выберите <strong>ИМПОРТ КОШЕЛЬКА</strong> и введите пароль этой копии. Файл содержит данные авторизации кошельков.</li><li>Если кошелёк ждёт, проверьте разрешение QR, лицензию, AUTO и сигнал IQ. Если одновременно пропали TPS, сложность и таймеры эпох, проверьте сеть и дождитесь синхронизации. При повторении проблемы сохраните журнал из панели журнала и запишите время, версию и состояние кошелька.</li></ul>
+</section>
+</div></div>
+<footer class="guide-footer shell"><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#ru">Покупка лицензии</a></footer>
+</article>
+<article id="ar" lang="ar" dir="rtl" data-title="CAPPA IQ v1.3.05 لنظام Windows">
+<header class="guide-title shell"><p class="version" dir="ltr">CAPPA IQ v1.3.05 · Windows x64</p><h1>CAPPA IQ v1.3.05 لنظام Windows</h1><p class="description">ثبّت CAPPA IQ، واربط محافظ Acki Nacki ورخّصها، ثم ابدأ التعدين وتعرّف على مؤشرات النافذة الرئيسية.</p><nav class="access"><a href="https://github.com/cappackiminer/CappAckiMiner/releases/download/downloads-2026-10-18/CAPPA-IQ-v1.3.05-x64-Setup.exe?build=f28df408">تنزيل إصدار Windows</a><a href="CAPPA-Flash-User-Guide-AR.pdf?v=iq-1305-guide-20261204" download="CAPPA-IQ-v1.3.05-User-Guide-AR.pdf">تنزيل PDF</a><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#ar">دليل شراء الترخيص</a></nav></header>
+<div class="guide-main shell"><nav class="guide-toc" aria-label="المحتويات"><h2>المحتويات</h2><ol>
+<li><a href="#ar-1">تثبيت CAPPA IQ أو تحديثه</a></li>
+<li><a href="#ar-2">ربط محفظة واحدة برمز QR</a></li>
+<li><a href="#ar-3">لصق عدة أسماء في قائمة انتظار QR</a></li>
+<li><a href="#ar-4">التحقق من تراخيص المحافظ</a></li>
+<li><a href="#ar-5">بدء التعدين وإيقافه والتحكم في AUTO</a></li>
+<li><a href="#ar-6">قراءة IQ و5m AVG ومعدل القبول</a></li>
+<li><a href="#ar-7">العرض المضغوط وتفاصيل المحفظة</a></li>
+<li><a href="#ar-8">وضع GPU والنسخ الاحتياطي والتشخيص</a></li>
+</ol></nav><div>
+<section class="chapter" id="ar-1"><h2><span class="number" aria-hidden="true">01</span>تثبيت CAPPA IQ أو تحديثه</h2>
+<p>نزّل مثبّت CAPPA IQ v1.3.05 لنظام Windows x64 من صفحة تنزيلات CAPPA. عند التحديث، احفظ نسخة احتياطية مشفّرة للمحافظ وأوقف التعدين واخرج تمامًا من التطبيق قبل تشغيل المثبّت الجديد. افتح CAPPA IQ بعد التثبيت وانقر على شعار CAPPA الدائري. سترى الإصدار v1.3.05 في القائمة، ومنها يمكنك تغيير اللغة. دع التطبيق يحمّل المحافظ المحفوظة ومؤشرات الشبكة ثم راجع قائمة المحافظ قبل بدء التعدين.</p>
+<aside class="callout">اسم ملف التثبيت هو CAPPA-IQ-v1.3.05-x64-Setup.exe.</aside>
+</section>
+<section class="chapter" id="ar-2"><h2><span class="number" aria-hidden="true">02</span>ربط محفظة واحدة برمز QR</h2>
+
+<ol><li>انقر على زر <strong>+</strong> بجوار أيقونة المحفظة لفتح لوحة الإضافة. اكتب اسم حساب المحفظة كما يظهر في AN Wallet.</li><li>انقر على <strong>إضافة المحفظة عبر QR</strong>. امسح رمز التفويض في تطبيق AN Wallet على الهاتف. تأكد من اختيار الحساب الصحيح ثم وافق على الطلب على الهاتف.</li><li>اترك لوحة الاتصال مفتوحة ريثما يتحقق CAPPA IQ من إذن التعدين. عند اكتمال التحقق، راجع ظهور المحفظة في القائمة. لتجديد إذن محفظة محفوظة، افتح إجراءاتها واختر إعادة الاتصال عبر QR. أوقف تعدين تلك المحفظة أولًا إذا كانت تعمل.</li></ol>
+</section>
+<section class="chapter" id="ar-3"><h2><span class="number" aria-hidden="true">03</span>لصق عدة أسماء في قائمة انتظار QR</h2>
+
+<ol><li>افتح <strong>QR queue</strong> من لوحة إضافة المحفظة. الصق الأسماء مفصولة بمسافات أو أسطر جديدة أو فواصل أو فواصل منقوطة. اضغط <strong>Add to queue</strong>. يُدرج كل اسم مرة واحدة.</li><li>اضغط <strong>Start / resume</strong>. امسح رمز QR للمحفظة المعروضة ووافق في AN Wallet. بعد التحقق تظهر المحفظة التالية تلقائيًا. قد يتجاوز التطبيق إعادة المسح لمحفظة محفوظة إذا ظلت صلاحية مفتاح التعدين قابلة للتحقق.</li><li>استخدم <strong>Pause</strong> للتوقف مؤقتًا و<strong>Start / resume</strong> للمتابعة. إذا تعذّر التحقق، أعد المحاولة أو استخدم <strong>Skip wallet</strong>. عند ظهور <strong>Renew wallet QR</strong> يمكنك طلب تفويض جديد للمحفظة المحفوظة. راجع أعداد المحافظ المتصلة والمتجاوزة والمتبقية في سطر الحالة.</li></ol>
+</section>
+<section class="chapter" id="ar-4"><h2><span class="number" aria-hidden="true">04</span>التحقق من تراخيص المحافظ</h2>
+<p>افتح قائمة شعار CAPPA واختر <strong>الحصول على الترخيص / تجديده</strong>. راجع اسم المحفظة وحالة ترخيصها في كل سطر. تظهر تواريخ انتهاء التراخيص المحددة بمدة، وتظهر كلمة <strong>Perpetual</strong> للتراخيص الدائمة. إذا تعذّر التحقق من الحالة يظهر <strong>License status unknown</strong>. يحدد <strong>Select unlicensed only</strong> المحافظ التي تأكد انتهاء ترخيصها أو عدم وجود ترخيص لها. ويمكنك تعديل الاختيار يدويًا. الحد الأقصى للفاتورة الواحدة 200 محفظة.</p>
+<aside class="callout">اتبع دليل الترخيص المنفصل عبر الرابط أعلى الصفحة لمعرفة خطوات الدفع. استخدم المستلم والعملة والمبلغ الدقيق المعروض في الفاتورة المفتوحة.</aside>
+</section>
+<section class="chapter" id="ar-5"><h2><span class="number" aria-hidden="true">05</span>بدء التعدين وإيقافه والتحكم في AUTO</h2>
+
+<ul><li>يرسل زر البدء الأخضر طلب تشغيل المحافظ المؤهلة. راقب عدد المحافظ الجاهزة. قد تنضم المحافظ التي لا تزال تُحمّل إلى طابور البدء. يلزم إذن تعدين صالح وترخيص ساري المفعول. يوقف زر الإيقاف الأحمر المجموعة.</li><li>للتحكم في محفظة واحدة، افتح إجراءات المحفظة واختر البدء أو الإيقاف. يتحكم <strong>AUTO</strong> في التشغيل التلقائي لتلك المحفظة. لإبقائها متوقفة استخدم إجراء الإيقاف. اختر البدء لاستئناف العمل.</li><li>راجع عدد المحافظ العاملة وحالة المحفظة والعدّادين الخاصين بالحقب. قد يؤخر انتظار مزامنة الشبكة أو إشارة IQ أو حدّ الحقبة المصغّرة بدء العمل حتى عندما تكون المحفظة جاهزة.</li></ul>
+</section>
+<section class="chapter" id="ar-6"><h2><span class="number" aria-hidden="true">06</span>قراءة IQ و5m AVG ومعدل القبول</h2>
+
+<ul><li>انقر <strong>IQ</strong> بجوار <strong>5m AVG</strong> ثم استخدم مفتاح ON/OFF داخل اللوحة. يبدأ هامش الانخفاض عند 2.5% في الساعات الأربع الأولى. ثم يزيد 0.5 نقطة مئوية كل ساعة مع تقدّم المرجع الساعي الموثّق. يتجاوز تفضيل IQ المفعّل إعداد التوقف عند الحقبة اليومية. يتوقف IQ تلقائيًا في الساعات الأربع الأخيرة المقدّرة، ثم يعود التفضيل المحفوظ في الحقبة اليومية الجديدة.</li><li>يستند المرجع الساعي إلى 262 حقبة مصغّرة مكتملة. يعرض <strong>5m AVG</strong> متوسط المدفوعات للمحافظ التي تلقّت دفعة إيجابية في أحدث فترة موثّقة من 1,000 كتلة. افتحه لعرض مخطط آخر 15 ساعة بوحدات 5 دقائق أو 15 دقيقة أو ساعة. يشير الأخضر إلى بلوغ حدّ IQ. عند ظهور الأخضر داخل الحقبة المصغّرة قد تبدأ محفظة منتظرة في الحقبة نفسها إذا كان الوقت كافيًا وتحققت شروط البدء الأخرى.</li><li>عندما يكون IQ نشطًا يتوقف حساب معدل القبول ويُخفى سجله. عند إيقاف IQ، بما في ذلك الساعات الأربع الأخيرة، تتيح قائمة <strong>⋮</strong> عرض ما يصل إلى 20 حقبة مرصودة. يُحسب المعدل بقسمة نتائج SDK المقبولة عند وصولها على عدد محافظ AUTO المؤهلة دون حدّ TAP اليومي. تدخل النتائج المتأخرة عند وصولها، ولذلك قد يتجاوز المعدل 100%. صحة الشبكة وTPS وROOT وPROOF مؤشرات منفصلة.</li></ul>
+</section>
+<section class="chapter" id="ar-7"><h2><span class="number" aria-hidden="true">07</span>العرض المضغوط وتفاصيل المحفظة</h2>
+<p>فعّل العرض المضغوط من قائمة الشعار لعرض مزيد من أسطر المحافظ. افتح المحفظة لرؤية مستوى MamaBoard ورصيد NACKL وعدد TAP في الحقبة وآخر مكافأة ومكافأة اليوم والنتائج المقبولة والمرفوضة. قد تظهر شرطة أثناء تحميل البيانات. الزر الصغير <strong>i</strong> بجوار <strong>AUTO</strong> يضم المحفظة إلى الإحصاءات الإجمالية حين يكون أخضر ويستبعدها حين يكون رماديًا. تظل المحفظة قادرة على التعدين وتظل بياناتها في بطاقتها. يحسب العرض المضغوط متوسط TAP اليومي من المحافظ المدرجة ذات البيانات المتاحة.</p>
+</section>
+<section class="chapter" id="ar-8"><h2><span class="number" aria-hidden="true">08</span>وضع GPU والنسخ الاحتياطي والتشخيص</h2>
+
+<ul><li>في الإعداد الجديد يكون وضع GPU متوقفًا. يمكن لزر <strong>GPU</strong> استخدام جهاز OpenCL متوافق في البحث عن Hard TAP. يتولى المعالج بقية المراحل ويعمل عند تعذّر الاستعانة بمعالج الرسوم. تابع مؤشرات CPU وRAM وGPU أثناء التعدين.</li><li>من <strong>BACKUP</strong> اختر تصدير نسخة <strong>.cappacki</strong> مشفّرة. أدخل كلمة مرور قوية وأعد كتابتها، واحتفظ بالملف وكلمة المرور بأمان. للاستيراد أوقف التعدين واختر استيراد نسخة المحفظة ثم أدخل كلمة مرور الملف. تتضمن النسخة بيانات اعتماد المحافظ.</li><li>إذا طال انتظار المحفظة، راجع إذن QR والترخيص وحالة AUTO وإشارة IQ. إذا غابت قيم TPS والصعوبة وعدّادات الحقب معًا، تحقق من الشبكة وانتظر المزامنة. إذا استمرت المشكلة، احفظ سجل النشاط من لوحة السجل وسجّل الإصدار والوقت وحالة المحفظة.</li></ul>
+</section>
+</div></div>
+<footer class="guide-footer shell"><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#ar">دليل شراء الترخيص</a></footer>
+</article>
+<article id="zh" lang="zh" dir="ltr" data-title="Windows 版 CAPPA IQ v1.3.05">
+<header class="guide-title shell"><p class="version" dir="ltr">CAPPA IQ v1.3.05 · Windows x64</p><h1>Windows 版 CAPPA IQ v1.3.05</h1><p class="description">安装或更新 CAPPA IQ，连接 Acki Nacki 钱包并检查许可证，然后启动挖矿、查看主窗口指标。</p><nav class="access"><a href="https://github.com/cappackiminer/CappAckiMiner/releases/download/downloads-2026-10-18/CAPPA-IQ-v1.3.05-x64-Setup.exe?build=f28df408">下载 Windows 安装包</a><a href="CAPPA-Flash-User-Guide-ZH.pdf?v=iq-1305-guide-20261204" download="CAPPA-IQ-v1.3.05-User-Guide-ZH.pdf">下载 PDF</a><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#zh">许可证购买指南</a></nav></header>
+<div class="guide-main shell"><nav class="guide-toc" aria-label="目录"><h2>目录</h2><ol>
+<li><a href="#zh-1">安装或更新 CAPPA IQ</a></li>
+<li><a href="#zh-2">通过 QR 添加单个钱包</a></li>
+<li><a href="#zh-3">把多个名字粘贴到 QR 队列</a></li>
+<li><a href="#zh-4">检查许可证并准备付款</a></li>
+<li><a href="#zh-5">启动、停止和 AUTO</a></li>
+<li><a href="#zh-6">阅读 IQ、5m AVG 和接受率</a></li>
+<li><a href="#zh-7">紧凑视图和钱包详情</a></li>
+<li><a href="#zh-8">GPU、备份和问题排查</a></li>
+</ol></nav><div>
+<section class="chapter" id="zh-1"><h2><span class="number" aria-hidden="true">01</span>安装或更新 CAPPA IQ</h2>
+<p>从 CAPPA 下载页面获取 CAPPA IQ v1.3.05 Windows x64 安装包。更新前先保存一份加密钱包备份、停止挖矿并彻底退出旧应用，再运行新安装程序。安装完成后打开 CAPPA IQ，点击圆形 CAPPA 标志。菜单会显示 v1.3.05，语言也可在此选择。等已保存的钱包和网络指标载入后，检查钱包列表，再开始挖矿。</p>
+<aside class="callout">安装文件名为 CAPPA-IQ-v1.3.05-x64-Setup.exe。</aside>
+</section>
+<section class="chapter" id="zh-2"><h2><span class="number" aria-hidden="true">02</span>通过 QR 添加单个钱包</h2>
+
+<ol><li>点击钱包图标旁的 <strong>+</strong> 打开添加钱包面板。输入在 AN Wallet 中显示的钱包账户名。</li><li>点击 <strong>通过 QR 添加钱包</strong>。使用手机上的 AN Wallet 扫描屏幕上的授权码。核对当前选中的账户，再在手机上批准请求。</li><li>在 CAPPA IQ 核验挖矿权限期间保持面板打开。完成后确认钱包出现在列表中。如果已保存钱包需要重新授权，打开该钱包的操作菜单，通过 QR 重新连接。如果钱包正在挖矿，请先停止它。</li></ol>
+</section>
+<section class="chapter" id="zh-3"><h2><span class="number" aria-hidden="true">03</span>把多个名字粘贴到 QR 队列</h2>
+
+<ol><li>打开添加钱包面板中的 <strong>QR queue</strong>。粘贴钱包名，可用空格、换行、逗号或分号分隔。点击 <strong>Add to queue</strong>。重复的名字只会加入一次。</li><li>点击 <strong>Start / resume</strong>。扫描当前钱包的 QR 码，在 AN Wallet 中确认，等待应用完成验证。通过验证后队列会自动转到下一个钱包。已经保存且仍能通过验证的挖矿密钥可能无需重新扫码。</li><li>需要中途停下时点击 <strong>Pause</strong>，准备好后点击 <strong>Start / resume</strong>。验证未通过时可重试或选择 <strong>Skip wallet</strong>。出现 <strong>Renew wallet QR</strong> 时可为已保存的钱包重新请求授权。状态栏显示已连接、已跳过、剩余的数量以及下一个钱包。</li></ol>
+</section>
+<section class="chapter" id="zh-4"><h2><span class="number" aria-hidden="true">04</span>检查许可证并准备付款</h2>
+<p>打开圆形 CAPPA 标志的菜单，选择 <strong>获取 / 续订许可证</strong>。核对每行的钱包名和许可证状态。有期限的许可证会显示日期，永久许可证显示 <strong>Perpetual</strong>。无法核验时显示 <strong>License status unknown</strong>。点击 <strong>Select unlicensed only</strong>，可只选择已确认无许可证或许可证已过期的钱包。也能逐项勾选。每张账单最多可包含 200 个钱包。</p>
+<aside class="callout">付款和确认步骤请参阅本页顶部链接的单独许可证指南。付款时以当前账单所列的收款方、币种和准确金额为准。</aside>
+</section>
+<section class="chapter" id="zh-5"><h2><span class="number" aria-hidden="true">05</span>启动、停止和 AUTO</h2>
+
+<ul><li>绿色的全部启动按钮向符合条件的钱包发送启动请求。查看就绪计数。尚在载入的钱包可以排队。挖矿需要有效授权和许可证。红色的全部停止按钮用于停止这组钱包。</li><li>打开单个钱包的操作即可单独启动或停止。<strong>AUTO</strong> 控制该钱包的自动启动。需要让它保持停止时，使用钱包的停止操作；需要恢复时，再选择启动。</li><li>结合运行中的钱包数、当前状态和两个周期倒计时判断进度。网络同步、等待 IQ 信号或即将到达的迷你周期边界都可能让已就绪的钱包延后开始。</li></ul>
+</section>
+<section class="chapter" id="zh-6"><h2><span class="number" aria-hidden="true">06</span>阅读 IQ、5m AVG 和接受率</h2>
+
+<ul><li>点击 <strong>5m AVG</strong> 旁的 <strong>IQ</strong>，再在弹出的面板内切换 ON/OFF。每日周期开始后的前四小时，允许下降幅度为 2.5%。随后随着已验证的小时参考更新，每小时增加 0.5 个百分点。保存的 IQ 开启设置会跳过每日周期暂停。估算的最后四小时内 IQ 自动关闭，下一个每日周期恢复原设置。</li><li>每小时参考使用已完成的 262 个迷你周期。<strong>5m AVG</strong> 显示最近一个符合验证条件的 1,000 块周期内，收到正数付款的钱包的平均付款。打开可查看最近 15 小时的图表，在 5 分钟、15 分钟和 1 小时视图间切换。绿色表示达到 IQ 阈值。若在同一迷你周期中转绿，等待中的钱包在剩余时间和其他条件允许时可以开始。</li><li>IQ 生效时暂停计算接受率并隐藏历史。IQ 关闭时，包括每日周期最后四小时，可从 <strong>⋮</strong> 菜单查看最近记录的最多 20 个周期。接受率用当期收到的 SDK 接受结果数除以尚未到达每日 TAP 上限的合格 AUTO 钱包数。迟到的结果按收到时间计入，比例可能超过 100%。网络健康、TPS、ROOT 和 PROOF 是不同的读数。</li></ul>
+</section>
+<section class="chapter" id="zh-7"><h2><span class="number" aria-hidden="true">07</span>紧凑视图和钱包详情</h2>
+<p>从标志菜单切换到紧凑视图，可以在同一窗口显示更多钱包行。打开钱包详情，查看 MamaBoard 等级、NACKL 余额、本周期 TAP 数、最近奖励、每日奖励和接受／拒绝计数。数据载入期间可能显示短横线。<strong>AUTO</strong> 旁的小 <strong>i</strong> 为绿色时，该钱包计入汇总统计，为灰色时不计入。挖矿和该钱包自己的卡片信息仍可使用。紧凑视图的每日 TAP 平均值只使用已纳入统计且有数据的钱包。</p>
+</section>
+<section class="chapter" id="zh-8"><h2><span class="number" aria-hidden="true">08</span>GPU、备份和问题排查</h2>
+
+<ul><li>全新配置默认关闭 GPU 模式。<strong>GPU</strong> 按钮可在兼容的 OpenCL 设备上进行 Hard TAP 搜索。其他阶段继续使用 CPU，需要时也会回退到 CPU。挖矿时可观察 CPU、RAM 和 GPU 指标。</li><li>点击 <strong>BACKUP → 导出 .cappacki 备份</strong>。设置一个强密码，重复输入一次，把文件和密码妥善保存。要导入时请先停止挖矿，选择 <strong>导入钱包备份</strong>，再输入这份备份的密码。加密文件包含钱包凭证。</li><li>钱包长时间等待时，检查 QR 授权、许可证、AUTO 和 IQ 信号。如果 TPS、难度和周期倒计时同时缺失，检查网络并等待同步。如问题持续，从日志面板保存日志，并记录版本、发生时间和钱包状态。</li></ul>
+</section>
+</div></div>
+<footer class="guide-footer shell"><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#zh">许可证购买指南</a></footer>
+</article>
+<article id="id" lang="id" dir="ltr" data-title="CAPPA IQ v1.3.05 untuk Windows">
+<header class="guide-title shell"><p class="version" dir="ltr">CAPPA IQ v1.3.05 · Windows x64</p><h1>CAPPA IQ v1.3.05 untuk Windows</h1><p class="description">Pasang CAPPA IQ, hubungkan dan beri lisensi dompet Acki Nacki, mulai penambangan, lalu baca indikator pada jendela utama.</p><nav class="access"><a href="https://github.com/cappackiminer/CappAckiMiner/releases/download/downloads-2026-10-18/CAPPA-IQ-v1.3.05-x64-Setup.exe?build=f28df408">Unduh pemasang Windows</a><a href="CAPPA-Flash-User-Guide-ID.pdf?v=iq-1305-guide-20261204" download="CAPPA-IQ-v1.3.05-User-Guide-ID.pdf">Unduh PDF</a><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#id">Panduan membeli lisensi</a></nav></header>
+<div class="guide-main shell"><nav class="guide-toc" aria-label="Daftar isi"><h2>Daftar isi</h2><ol>
+<li><a href="#id-1">Pasang atau perbarui CAPPA IQ</a></li>
+<li><a href="#id-2">Hubungkan satu dompet dengan QR</a></li>
+<li><a href="#id-3">Tempel beberapa nama ke antrean QR</a></li>
+<li><a href="#id-4">Periksa dan perbarui lisensi</a></li>
+<li><a href="#id-5">Mulai, hentikan, dan atur AUTO</a></li>
+<li><a href="#id-6">Baca IQ, 5m AVG, dan tingkat penerimaan</a></li>
+<li><a href="#id-7">Tampilan ringkas dan detail dompet</a></li>
+<li><a href="#id-8">GPU, cadangan, dan pemecahan masalah</a></li>
+</ol></nav><div>
+<section class="chapter" id="id-1"><h2><span class="number" aria-hidden="true">01</span>Pasang atau perbarui CAPPA IQ</h2>
+<p>Unduh pemasang CAPPA IQ v1.3.05 untuk Windows x64 dari halaman unduhan CAPPA. Jika memperbarui, simpan cadangan dompet terenkripsi, hentikan penambangan, dan keluar sepenuhnya dari aplikasi yang sedang terbuka sebelum menjalankan pemasang. Setelah pemasangan, buka CAPPA IQ dan klik logo CAPPA yang bulat. Versi v1.3.05 tercantum di menu itu, bersama pilihan bahasa. Tunggu dompet tersimpan dan indikator jaringan dimuat sebelum memeriksa daftar dompet.</p>
+<aside class="callout">Nama pemasangnya adalah CAPPA-IQ-v1.3.05-x64-Setup.exe.</aside>
+</section>
+<section class="chapter" id="id-2"><h2><span class="number" aria-hidden="true">02</span>Hubungkan satu dompet dengan QR</h2>
+
+<ol><li>Klik tombol <strong>+</strong> di sebelah ikon dompet untuk membuka panel tambah dompet. Ketik nama akun persis seperti yang tercantum di AN Wallet.</li><li>Klik <strong>TAMBAH DOMPET VIA QR</strong>. Pindai QR otorisasi menggunakan AN Wallet di ponsel. Periksa bahwa akun yang dipilih sudah benar, lalu setujui permintaan di ponsel.</li><li>Biarkan panel terbuka selama CAPPA IQ memverifikasi izin penambangan. Periksa bahwa dompet muncul di daftar setelah selesai. Untuk memperbarui otorisasi dompet yang sudah tersimpan, buka tindakan dompet dan pilih sambungkan ulang melalui QR. Hentikan penambangan dompet itu terlebih dahulu jika sedang berjalan.</li></ol>
+</section>
+<section class="chapter" id="id-3"><h2><span class="number" aria-hidden="true">03</span>Tempel beberapa nama ke antrean QR</h2>
+
+<ol><li>Buka <strong>QR queue</strong> dari panel tambah dompet. Tempel daftar nama dengan pemisah berupa spasi, baris baru, koma, atau titik koma. Klik <strong>Add to queue</strong>. Nama yang sama hanya dimasukkan sekali.</li><li>Klik <strong>Start / resume</strong>. Pindai QR untuk dompet yang ditampilkan dan setujui permintaannya di AN Wallet. Setelah verifikasi selesai, antrean beralih otomatis ke dompet berikutnya. Kunci penambangan tersimpan yang masih bisa diverifikasi dapat lolos tanpa pemindaian ulang.</li><li>Untuk jeda, gunakan <strong>Pause</strong>. Lanjutkan dengan <strong>Start / resume</strong>. Jika verifikasi gagal, coba lagi atau pilih <strong>Skip wallet</strong>. Jika tersedia, <strong>Renew wallet QR</strong> meminta persetujuan baru untuk dompet tersimpan. Baris status menampilkan jumlah dompet terhubung, dilewati, dan tersisa, beserta dompet berikutnya.</li></ol>
+</section>
+<section class="chapter" id="id-4"><h2><span class="number" aria-hidden="true">04</span>Periksa dan perbarui lisensi</h2>
+<p>Klik logo CAPPA dan pilih <strong>Dapatkan / perpanjang lisensi</strong>. Periksa nama dompet dan status di setiap baris. Lisensi berjangka menampilkan tanggal berakhir, sedangkan lisensi permanen bertuliskan <strong>Perpetual</strong>. Saat status belum bisa diperiksa, tampil <strong>License status unknown</strong>. <strong>Select unlicensed only</strong> memilih dompet yang dipastikan belum berlisensi atau lisensinya telah berakhir. Kotak centang tetap bisa diubah satu per satu. Satu faktur memuat maksimal 200 dompet.</p>
+<aside class="callout">Gunakan panduan lisensi terpisah yang tertaut di bagian atas halaman ini untuk langkah pembayaran. Ikuti penerima, mata uang, dan nominal persis yang ditampilkan dalam faktur terbuka.</aside>
+</section>
+<section class="chapter" id="id-5"><h2><span class="number" aria-hidden="true">05</span>Mulai, hentikan, dan atur AUTO</h2>
+
+<ul><li>Tombol hijau untuk memulai semua mengirim permintaan ke dompet yang memenuhi syarat. Perhatikan jumlah dompet siap. Dompet yang masih dimuat dapat masuk antrean. Penambangan memerlukan izin dompet dan lisensi yang valid. Tombol merah menghentikan semua dompet.</li><li>Buka tindakan dompet untuk memulai atau menghentikannya secara terpisah. <strong>AUTO</strong> mengatur mulai otomatis untuk dompet itu. Gunakan tindakan berhenti agar dompet tetap menunggu, lalu pilih mulai jika ingin melanjutkan.</li><li>Baca jumlah dompet aktif, status masing-masing dompet, dan kedua hitung mundur epoch. Sinkronisasi jaringan, waktu menunggu IQ, atau batas mini-epoch dapat menunda mulai pada dompet yang sudah siap.</li></ul>
+</section>
+<section class="chapter" id="id-6"><h2><span class="number" aria-hidden="true">06</span>Baca IQ, 5m AVG, dan tingkat penerimaan</h2>
+
+<ul><li>Klik <strong>IQ</strong> di samping <strong>5m AVG</strong>, lalu gunakan sakelar ON/OFF di panel. Selama empat jam pertama, toleransi sebesar 2,5%. Setelah itu naik 0,5 poin persentase tiap jam seiring pembaruan referensi per jam yang terverifikasi. Preferensi IQ yang aktif melewati jeda epoch harian. IQ tampil OFF selama empat jam terakhir perkiraan epoch, lalu pengaturan tersimpan berlaku lagi pada epoch harian berikutnya.</li><li>Referensi per jam memakai 262 mini-epoch yang telah selesai. <strong>5m AVG</strong> adalah rata-rata untuk dompet penerima pembayaran positif pada periode terverifikasi terbaru sepanjang 1.000 blok. Buka untuk melihat grafik 15 jam terakhir dalam tampilan 5 menit, 15 menit, atau 1 jam. Hijau menandakan rata-rata telah mencapai ambang IQ. Jika berubah hijau saat mini-epoch berjalan, dompet yang menunggu bisa mulai pada mini-epoch tersebut jika waktu dan syarat lain memungkinkan.</li><li>Saat IQ aktif, penghitungan tingkat penerimaan dijeda dan riwayat ditutup. Saat IQ nonaktif, termasuk empat jam terakhir, buka <strong>⋮</strong> untuk melihat hingga 20 epoch yang tercatat. Angkanya merupakan jumlah konfirmasi SDK yang diterima pada epoch itu dibagi jumlah dompet AUTO yang memenuhi syarat dan belum mencapai batas harian TAP. Konfirmasi terlambat dihitung ketika tiba, jadi nilainya dapat melampaui 100%. Kesehatan jaringan, TPS, ROOT, dan PROOF adalah bacaan tersendiri.</li></ul>
+</section>
+<section class="chapter" id="id-7"><h2><span class="number" aria-hidden="true">07</span>Tampilan ringkas dan detail dompet</h2>
+<p>Pilih tampilan ringkas di menu logo untuk menampilkan lebih banyak baris dompet. Buka detail dompet untuk melihat level MamaBoard, saldo NACKL, TAP epoch, hadiah terakhir, hadiah harian, dan hasil diterima atau ditolak. Tanda garis dapat muncul saat data masih dimuat. Tombol kecil <strong>i</strong> di samping <strong>AUTO</strong> menyertakan dompet dalam statistik gabungan saat hijau dan mengecualikannya saat abu-abu. Dompet tetap bisa menambang dan informasinya tetap tersedia di kartu sendiri. Rata-rata TAP harian dalam tampilan ringkas memakai dompet yang disertakan dan datanya tersedia.</p>
+</section>
+<section class="chapter" id="id-8"><h2><span class="number" aria-hidden="true">08</span>GPU, cadangan, dan pemecahan masalah</h2>
+
+<ul><li>Mode GPU mati pada konfigurasi baru. Tombol <strong>GPU</strong> dapat memakai perangkat OpenCL yang kompatibel untuk pencarian Hard TAP. CPU menjalankan tahap lainnya dan digunakan sebagai cadangan. Periksa penggunaan CPU, RAM, dan GPU selama penambangan.</li><li>Pilih <strong>BACKUP → EKSPOR CADANGAN .cappacki</strong>. Tetapkan kata sandi yang kuat dan masukkan ulang untuk konfirmasi. Simpan berkas dan kata sandi dengan aman. Untuk impor, hentikan penambangan terlebih dahulu, pilih <strong>IMPOR CADANGAN DOMPET</strong>, lalu masukkan kata sandi cadangan itu. Berkas terenkripsi berisi kredensial dompet.</li><li>Jika dompet terus menunggu, periksa otorisasi QR, lisensi, AUTO, dan sinyal IQ. Jika TPS, tingkat kesulitan, dan hitung mundur epoch hilang bersamaan, periksa jaringan serta tunggu sinkronisasi. Jika masalah berlanjut, simpan log dari panel log dan catat versi, waktu, serta status dompet.</li></ul>
+</section>
+</div></div>
+<footer class="guide-footer shell"><a href="https://cappackiminer.github.io/help/license/?v=iq-1305-guide-20261204#id">Panduan membeli lisensi</a></footer>
+</article></main><script>
+(function () {
+  var articles = Array.from(document.querySelectorAll('article[lang]'));
+  function selectLanguage() {
+    var anchor = location.hash.slice(1);
+    var wanted = anchor.split('-')[0];
+    var selected = articles.find(function (article) { return article.lang === wanted; }) || articles[0];
+    articles.forEach(function (article) { article.hidden = article !== selected; });
+    document.documentElement.lang = selected.lang;
+    document.title = selected.dataset.title + ' | CAPPA IQ v1.3.05';
+    document.querySelectorAll('.languages a').forEach(function (link) {
+      if (link.lang === selected.lang) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    if (anchor) {
+      var target = document.getElementById(anchor);
+      if (anchor === selected.id) requestAnimationFrame(function () { window.scrollTo(0, 0); }); else if (target) requestAnimationFrame(function () { target.scrollIntoView(); });
     }
-    picker.addEventListener("change", () => { location.hash = picker.value; window.scrollTo(0, 0); });
-    window.addEventListener("hashchange", selectLanguage);
-    selectLanguage();
-    </script></body></html>
+  }
+  window.addEventListener('hashchange', selectLanguage);
+  selectLanguage();
+})();
+</script></body></html>
