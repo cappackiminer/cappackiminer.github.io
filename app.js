@@ -17,7 +17,7 @@
   function updateLicenseHelp(){
     document.querySelectorAll('[data-license-help]').forEach(link=>link.href=licenseHelpUrl());
     document.querySelectorAll('[data-user-guide]').forEach(link=>link.href='./help/flash/#'+lang);
-    document.querySelectorAll('[data-license-pdf]').forEach(link=>{link.href='./help/license/'+licensePdfs[lang]+'?v=iq-1305-guide-20261204';link.download='CAPPA-IQ-v1.3.05-License-Guide-'+lang.toUpperCase()+'.pdf';});
+    document.querySelectorAll('[data-license-pdf]').forEach(link=>{link.href='./help/license/'+licensePdfs[lang]+'?v=iq-1306-guide-20261205';link.download='CAPPA-IQ-v1.3.06-License-Guide-'+lang.toUpperCase()+'.pdf';});
   }
   function filterCards(){
     const term=search.value.trim().toLocaleLowerCase(lang);let shown=0;

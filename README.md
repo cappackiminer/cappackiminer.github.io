@@ -4,7 +4,7 @@ Static multilingual download catalogue for CAPPA applications. The site links to
 
 Languages: Turkish, English, Russian, Arabic, Simplified Chinese, and Indonesian.
 
-Current Windows release: CAPPA IQ v1.3.03. IQ tolerance follows an automatic hourly schedule. The reference refreshes at each hourly boundary from the start of the daily epoch, using the last 262 completed mini-epochs, including the latest three. IQ is off for the final four hours of each daily epoch.
+Current Windows release: CAPPA IQ v1.3.06. With GPU mode on, CAPPA IQ budgets more of the Hard TAP scheduling window for the GPU. Easy TAP runs on the CPU, which can also assist Hard TAP when the GPU is projected to miss the deadline. IQ tolerance follows an automatic hourly schedule. The reference refreshes at each hourly boundary from the start of the daily epoch, using the last 262 completed mini-epochs, including the latest three. IQ is off for the final four hours of each daily epoch.
 
 Current CAPPA Boost release: v1.0.30 for Windows x64.
 
@@ -12,9 +12,9 @@ CAPPA Mining Monitor v1.0.1 is a standalone Windows x64 app for current and arch
 
 License help is published at `/help/license/`; the site carries its selected language in the URL fragment. The guide is self-contained and the six matching PDFs can also be downloaded from that directory.
 
-CAPPA IQ for Windows: 1–3 engines, 0 s or 1 s TAP intervals, on-chain PROOF result recovery, and wallet-name licensing with signed license-file import. Automatic checkout covers up to 200 wallets per invoice.
+CAPPA IQ for Windows: 1–3 engines, 0 ms, 100 ms, or 1 s TAP intervals, on-chain PROOF result recovery, and wallet-name licensing. Automatic checkout covers up to 200 wallets per invoice.
 The home page shows the CAPPA Flash header with sample data.
 
 CAPPA Flash 1.0.96 (build 6000037) is available as a universal ARM APK for Android 7 and later. Flash offers 0/1 s TAP intervals (default 0 s).
 
-The current CAPPA Flash Windows user guide is at /help/flash/, with a PDF for each supported language.
+The current CAPPA IQ Windows user guide is at /help/flash/, with a PDF for each supported language.
