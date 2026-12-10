@@ -4,8 +4,8 @@ window.CAPPA_APPS = [
     "name": "CAPPA IQ",
     "platform": "windows",
     "os": "Windows · x64",
-    "version": "1.3.08",
-    "file": "CAPPA-IQ-v1.3.08-Engine-Slider-x64-Setup.exe?build=9a0e4017",
+    "version": "1.3.09",
+    "file": "CAPPA-IQ-v1.3.09-x64-Setup.exe?build=34125d77",
     "icon": "eagle-windows-v110.png",
     "search": "CAPPA IQ Flash Eagle Windows x64"
   },
