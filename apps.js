@@ -5,9 +5,20 @@ window.CAPPA_APPS = [
     "platform": "windows",
     "os": "Windows · x64",
     "version": "1.3.08",
-    "file": "CAPPA-IQ-v1.3.08-x64-Setup.exe?build=94108e61",
+    "file": "CAPPA-IQ-v1.3.08-Engine-Slider-x64-Setup.exe?build=9a0e4017",
     "icon": "eagle-windows-v110.png",
     "search": "CAPPA IQ Flash Eagle Windows x64"
+  },
+  {
+    "id": "wallets",
+    "name": "My Wallets",
+    "platform": "windows",
+    "os": "Windows · x64",
+    "version": "Current",
+    "file": "My-Wallets.exe?build=8f5b97cb",
+    "package": "application",
+    "icon": "eagle-gold.png",
+    "search": "My Wallets wallet balances daily epoch rewards Windows x64"
   },
   {
     "id": "androidFlash",
