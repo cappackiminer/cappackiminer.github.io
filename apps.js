@@ -31,6 +31,16 @@ window.CAPPA_APPS = [
     "search": "CAPPA Flash Android apk mobile armv7 arm64 mining TAP 6000037"
   },
   {
+    "id": "boost",
+    "name": "CAPPA Boost",
+    "platform": "windows",
+    "os": "Windows · x64",
+    "version": "1.0.35",
+    "file": "CAPPA-Boost-v1.0.35-Gentle-Refresh-x64-Setup.exe",
+    "icon": "cappa-boost.png",
+    "search": "CAPPA Boost Windows x64 Acki Nacki Farm MamaBoard"
+  },
+  {
     "id": "miningMonitor",
     "name": "CAPPA Mining Monitor",
     "platform": "windows",
