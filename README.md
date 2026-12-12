@@ -8,7 +8,7 @@ Current Windows release: CAPPA IQ v1.3.09.
 
 Wallet license status now retains the last verified grants through transient, incomplete or invalid checks and reads its protected cache from both local and roaming Windows app-data locations. The device-license record format is unchanged. With GPU mode on, CAPPA IQ budgets more of the Hard TAP scheduling window for the GPU. Easy TAP runs on the CPU, which can also assist Hard TAP when the GPU is projected to miss the deadline. IQ tolerance follows an automatic hourly schedule. The reference refreshes at each hourly boundary from the start of the daily epoch, using the last 262 completed mini-epochs, including the latest three. IQ is off for the final four hours of each daily epoch.
 
-Current CAPPA Boost release: v1.0.35 for Windows x64. Automatically collects eligible daily Farm rewards, displays Farm and MamaBoard levels, and supports MamaBoard purchases when CAPPA Miner licensing is active.
+Current CAPPA Boost release: v1.0.36 for Windows x64. Unresolved Farm cycle starts are retried after two matching status reads until the new cycle is observed.
 
 CAPPA Mining Monitor v1.0.1 is a standalone Windows x64 app for current and archived epoch statistics. Its interface supports Turkish, English, Russian, and Indonesian. Setup installs WebView2 if needed.
 
