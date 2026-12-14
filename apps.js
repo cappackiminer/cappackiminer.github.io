@@ -15,7 +15,7 @@ window.CAPPA_APPS = [
     "platform": "windows",
     "os": "Windows · x64",
     "version": "Current",
-    "file": "My-Wallets.exe?build=8f5b97cb",
+    "file": null,
     "package": "application",
     "icon": "eagle-gold.png",
     "search": "My Wallets wallet balances daily epoch rewards Windows x64"
@@ -26,7 +26,7 @@ window.CAPPA_APPS = [
     "platform": "android",
     "os": "Android 7+ · ARM 32/64-bit",
     "version": "1.0.96 · 6000037",
-    "file": "CAPPA-Flash-v1.0.96-Android-6000037-Universal.apk",
+    "file": null,
     "icon": "cappa-flash-android.svg",
     "search": "CAPPA Flash Android apk mobile armv7 arm64 mining TAP 6000037"
   },
@@ -36,7 +36,7 @@ window.CAPPA_APPS = [
     "platform": "windows",
     "os": "Windows · x64",
     "version": "1.0.40",
-    "file": "CAPPA-Boost-v1.0.40-x64-Setup.exe",
+    "file": null,
     "icon": "cappa-boost.png",
     "search": "CAPPA Boost Windows x64 Acki Nacki Farm MamaBoard"
   },
@@ -46,7 +46,7 @@ window.CAPPA_APPS = [
     "platform": "windows",
     "os": "Windows · x64",
     "version": "1.0.1",
-    "file": "CAPPA-Mining-Monitor-v1.0.1-x64-Setup.exe?build=b6196ddd",
+    "file": null,
     "icon": "cappa-monitor-stats.png",
     "search": "CAPPA Mining Monitor Windows x64 epoch reward statistics istatistik madencilik"
   },
@@ -56,7 +56,7 @@ window.CAPPA_APPS = [
     "platform": "windows",
     "os": "Windows · x64",
     "version": "1.0.32",
-    "file": "CappAckiMiner-Last-Epoch-v1.0.32-x64-Setup.exe",
+    "file": null,
     "icon": "last-epoch.png",
     "search": "reward tracker wallet"
   },
@@ -66,7 +66,7 @@ window.CAPPA_APPS = [
     "platform": "windows",
     "os": "Windows",
     "version": "1.0.0",
-    "file": "CappAckiMiner-Legacy-Backup-Converter-Setup.exe",
+    "file": null,
     "icon": null,
     "search": "utility backup wallet converter"
   }
